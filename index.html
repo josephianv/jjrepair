@@ -636,7 +636,7 @@ function hideSplash(){const s=document.getElementById('app-splash');if(!s)return
       <div style="padding:14px">
         <button class="btn-b" style="width:100%;justify-content:center;padding:11px" onclick="setupNextStep(1)">Continuar →</button>
       </div>
-      <p style="font-size:11px;color:#aaa;text-align:center;padding-bottom:14px">¿Necesitas ayuda? <a id="soporte-wa-link" href="https://wa.me/17876190215" target="_blank" style="color:#25D366">💬 Contacta soporte</a></p>
+      <p style="font-size:11px;color:#aaa;text-align:center;padding-bottom:14px">¿Necesitas ayuda? <a class="soporte-wa-link" href="https://wa.me/17876190215" target="_blank" style="color:#25D366">💬 Contacta soporte</a></p>
     </div>
 
     <!-- PASO 2: Instrucciones Firebase -->
@@ -663,7 +663,7 @@ function hideSplash(){const s=document.getElementById('app-splash');if(!s)return
           <button class="btn-b" style="flex:2;justify-content:center;padding:10px" onclick="setupNextStep(2)">Ya lo tengo →</button>
         </div>
       </div>
-      <p style="font-size:11px;color:#aaa;text-align:center;padding-bottom:14px">¿Necesitas ayuda? <a id="soporte-wa-link" href="https://wa.me/17876190215" target="_blank" style="color:#25D366">💬 Contacta soporte</a></p>
+      <p style="font-size:11px;color:#aaa;text-align:center;padding-bottom:14px">¿Necesitas ayuda? <a class="soporte-wa-link" href="https://wa.me/17876190215" target="_blank" style="color:#25D366">💬 Contacta soporte</a></p>
     </div>
 
     <!-- PASO 3: Pegar firebaseConfig -->
@@ -692,7 +692,7 @@ function hideSplash(){const s=document.getElementById('app-splash');if(!s)return
           <button class="btn-b" style="flex:2;justify-content:center;padding:10px" onclick="setupGuardarConfig()">☁️ Conectar →</button>
         </div>
       </div>
-      <p style="font-size:11px;color:#aaa;text-align:center;padding-bottom:14px">¿Necesitas ayuda? <a id="soporte-wa-link" href="https://wa.me/17876190215" target="_blank" style="color:#25D366">💬 Contacta soporte</a></p>
+      <p style="font-size:11px;color:#aaa;text-align:center;padding-bottom:14px">¿Necesitas ayuda? <a class="soporte-wa-link" href="https://wa.me/17876190215" target="_blank" style="color:#25D366">💬 Contacta soporte</a></p>
     </div>
 
     <!-- PASO 4: Éxito + instrucción de reglas y colección Usuarios -->
@@ -730,7 +730,7 @@ service cloud.firestore {
         </div>
         <button class="btn-b" style="width:100%;justify-content:center;padding:11px" onclick="setupTerminar()">🚀 Entrar a la app</button>
       </div>
-      <p style="font-size:11px;color:#aaa;text-align:center;padding-bottom:14px">¿Necesitas ayuda? <a id="soporte-wa-link" href="https://wa.me/17876190215" target="_blank" style="color:#25D366">💬 Contacta soporte</a></p>
+      <p style="font-size:11px;color:#aaa;text-align:center;padding-bottom:14px">¿Necesitas ayuda? <a class="soporte-wa-link" href="https://wa.me/17876190215" target="_blank" style="color:#25D366">💬 Contacta soporte</a></p>
     </div>
 
   </div>
@@ -1180,6 +1180,22 @@ service cloud.firestore {
             </div>
           </div>
           <div class="pcard cfg-section">
+            <div class="phead">🔗 Reparar seguimiento QR</div>
+            <div class="cfg-body">
+              <p style="font-size:12px;color:#888;margin-bottom:12px">Si algún cliente reporta que su QR o enlace de seguimiento no funciona, usa esto: revisa todos los casos que ya tienen un código de seguimiento generado y vuelve a sincronizar la información pública que ve el cliente (por si alguna sincronización falló silenciosamente en su momento).</p>
+              <button class="btn-g" onclick="repararTodosLosTracking()" style="width:100%;justify-content:center" id="repair-tracking-btn">🔄 Verificar y reparar todos los QR</button>
+              <p id="repair-tracking-msg" style="font-size:12px;margin-top:8px"></p>
+            </div>
+          </div>
+          <div class="pcard cfg-section">
+            <div class="phead">📱 Catálogo de pantallas (iPhone 11–17 / Galaxy S20–S26)</div>
+            <div class="cfg-body">
+              <p style="font-size:12px;color:#888;margin-bottom:12px">Reemplaza en el inventario todas las pantallas actuales de iPhone y Samsung por la lista de precios más reciente (99 productos, precio final con mano de obra, envío e IVU incluidos). Los demás productos del inventario (accesorios, etc.) no se tocan. El stock inicial queda en 0 — ajústalo cuando compres piezas físicas.</p>
+              <button class="btn-red" onclick="importarCatalogoPantallas()" style="width:100%;justify-content:center" id="import-pantallas-btn">🔄 Reemplazar pantallas con el catálogo nuevo</button>
+              <p id="import-pantallas-msg" style="font-size:12px;margin-top:8px"></p>
+            </div>
+          </div>
+          <div class="pcard cfg-section">
             <div class="phead">📄 Exportar PDF</div>
             <div class="cfg-body">
               <p style="font-size:12px;color:#888;margin-bottom:12px">Genera un reporte mensual en PDF con todos los casos y resumen financiero.</p>
@@ -1598,7 +1614,7 @@ const FB_CONFIG_KEY = 'jjrepair_fbconfig';
 const SOPORTE_WA = '19394195916'; // formato: código de país + número sin espacios
 // Actualiza todos los links de soporte con el número correcto al cargar
 document.addEventListener('DOMContentLoaded',()=>{
-  document.querySelectorAll('#soporte-wa-link').forEach(a=>{
+  document.querySelectorAll(".soporte-wa-link").forEach(a=>{
     a.href='https://wa.me/'+SOPORTE_WA;
   });
 });
@@ -2000,7 +2016,39 @@ async function syncTrackingMirror(c){
       updatedAt: Date.now()
     };
     await fsDB.collection('jjrepair_tracking').doc(c.trackingCode).set(mirror);
-  }catch(e){ console.error('No se pudo sincronizar el espejo público de seguimiento', e); }
+    return true;
+  }catch(e){
+    console.error('No se pudo sincronizar el espejo público de seguimiento', e);
+    return false;
+  }
+}
+async function repararTodosLosTracking(){
+  const btn=document.getElementById('repair-tracking-btn');
+  const msg=document.getElementById('repair-tracking-msg');
+  const conCodigo = casos.filter(c=>c.trackingCode);
+  if(!conCodigo.length){
+    msg.textContent='No hay ningún caso con código de seguimiento generado todavía.';
+    msg.style.color='#888';
+    return;
+  }
+  if(!confirm(`Se revisarán ${conCodigo.length} caso(s) con QR ya generado. Esto puede tardar unos segundos. ¿Continuar?`))return;
+  btn.disabled=true; btn.textContent='Verificando...';
+  msg.style.color='#888'; msg.textContent='Revisando 0/'+conCodigo.length+'...';
+  let ok=0, fallidos=[];
+  for(let i=0;i<conCodigo.length;i++){
+    const c=conCodigo[i];
+    const sincronizado = await syncTrackingMirror(c);
+    if(sincronizado) ok++; else fallidos.push(c);
+    msg.textContent=`Revisando ${i+1}/${conCodigo.length}...`;
+  }
+  btn.disabled=false; btn.textContent='🔄 Verificar y reparar todos los QR';
+  if(fallidos.length){
+    msg.style.color='#c0392b';
+    msg.textContent=`⚠️ ${ok} de ${conCodigo.length} reparados. ${fallidos.length} siguieron fallando (revisa tu conexión o las reglas de Firestore) — casos: ${fallidos.map(c=>c.modelo||c.id.slice(-6)).join(', ')}`;
+  } else {
+    msg.style.color='#2C6E1A';
+    msg.textContent=`✅ Los ${ok} casos con QR quedaron sincronizados correctamente. Si algún cliente tenía problemas, ya debería poder ver su reparación.`;
+  }
 }
 async function dbClear(storeName){
   const snap = await col(storeName).get();
@@ -2022,6 +2070,14 @@ function openDB(){
 // ── State ──────────────────────────────────────────────────────
 let clients=[],casos=[],inventario=[],ventas=[],creditos=[],carrito=[],currentVentaId=null,editandoVentaId=null,darkMode=false,currentCamCasoId=null,currentPrecioCasoId=null,camStream=null,capturedPhoto=null,businessLogo=null,modelos=[],ncFotos=[],businessName='JJ Electronic Repair',businessTel='',businessDir='';
 function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+// Convierte texto en HTML seguro para insertar con innerHTML. Nombres de
+// cliente, modelos, problemas y notas son texto libre escrito por el
+// personal — sin esto, cualquiera de esos campos podría romper el HTML
+// (por accidente, si contiene < o >) o, peor, ejecutar código en la
+// sesión de quien esté viendo el caso.
+function escHtml(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 
 async function loadData(){
   clients=await dbGetAll('clientes');
@@ -2350,8 +2406,8 @@ function renderCasos(){
         <span class="caso-num">#${c.id.slice(-4).toUpperCase()}</span>
         <span class="caso-card-precio">$${Number(c.precio).toFixed(2)}</span>
       </div>
-      <div class="caso-card-equipo">${ico(c.tipo)} <strong>${c.modelo}</strong>${sinMovimiento(c)?' <span title="Sin movimiento +7 días">⚠️</span>':''}</div>
-      <div class="caso-card-cliente">👤 ${cnFast(c.cid)} &nbsp;·&nbsp; 📅 ${fmtD(c.fecha)}</div>
+      <div class="caso-card-equipo">${ico(c.tipo)} <strong>${escHtml(c.modelo)}</strong>${sinMovimiento(c)?' <span title="Sin movimiento +7 días">⚠️</span>':''}</div>
+      <div class="caso-card-cliente">👤 ${escHtml(cnFast(c.cid))} &nbsp;·&nbsp; 📅 ${fmtD(c.fecha)}</div>
       <div class="caso-card-badges">${bEst(c.estado)} ${bPago(c.pago)}</div>
       <div class="caso-card-actions">
         <button class="xb" onclick="verDetalle('${c.id}')">👁 Ver</button>
@@ -2368,8 +2424,8 @@ function renderCasos(){
     <th style="width:70px">Precio</th><th>Acciones</th></tr></thead><tbody>`+
   list.map(c=>`<tr>
     <td><span class="caso-num">#${c.id.slice(-4).toUpperCase()}</span></td>
-    <td><span style="margin-right:4px">${ico(c.tipo)}</span><strong style="font-size:12px">${c.modelo}</strong>${sinMovimiento(c)?' <span title="Sin movimiento +7 días">⚠️</span>':''}</td>
-    <td style="font-size:12px">${cnFast(c.cid)}</td>
+    <td><span style="margin-right:4px">${ico(c.tipo)}</span><strong style="font-size:12px">${escHtml(c.modelo)}</strong>${sinMovimiento(c)?' <span title="Sin movimiento +7 días">⚠️</span>':''}</td>
+    <td style="font-size:12px">${escHtml(cnFast(c.cid))}</td>
     <td style="font-size:11px;opacity:.7">${fmtD(c.fecha)}</td>
     <td>${bEst(c.estado)}</td><td>${bPago(c.pago)}</td>
     <td style="font-size:13px;font-weight:600">$${Number(c.precio).toFixed(2)}</td>
@@ -2408,8 +2464,8 @@ function renderClientes(){
         <div class="cli-card-top">
           <div class="avt">${ini}</div>
           <div class="cli-card-info">
-            <div class="cli-card-name">${c.nombre}</div>
-            <div class="cli-card-sub">📞 ${c.tel}${c.email?' · ✉️ '+c.email:''}</div>
+            <div class="cli-card-name">${escHtml(c.nombre)}</div>
+            <div class="cli-card-sub">📞 ${escHtml(c.tel)}${c.email?' · ✉️ '+escHtml(c.email):''}</div>
           </div>
           <span class="eb ep" title="Casos">${r.n}</span>
         </div>
@@ -2428,7 +2484,7 @@ function renderClientes(){
       const r=idx[c.id]||{n:0,casos:0,ventas:0,credito:0};
       const total=r.casos+r.ventas;
       const ini=c.nombre.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
-      return`<tr><td><div class="avt">${ini}</div></td><td style="font-size:13px;font-weight:500">${c.nombre}</td><td style="font-size:12px">${c.tel}</td><td class="col-email" style="font-size:12px;opacity:.7">${c.email||'—'}</td><td style="text-align:center"><span class="eb ep">${r.n}</span></td><td style="font-size:12px;font-weight:600;color:#2C6E1A">$${total.toFixed(2)}</td><td class="ab-cell"><div class="ab"><button class="xb" onclick="histCliente('${c.id}')" title="Historial">📋</button><button class="xb" onclick="editarCliente('${c.id}')" title="Editar">✏️</button><button class="xb" onclick="emitirCredito('${c.id}')" title="Emitir crédito">🎟️</button><button class="xb d btn-eliminar-admin" onclick="delCliente('${c.id}')" title="Eliminar">🗑</button></div></td></tr>`;
+      return`<tr><td><div class="avt">${escHtml(ini)}</div></td><td style="font-size:13px;font-weight:500">${escHtml(c.nombre)}</td><td style="font-size:12px">${escHtml(c.tel)}</td><td class="col-email" style="font-size:12px;opacity:.7">${c.email?escHtml(c.email):'—'}</td><td style="text-align:center"><span class="eb ep">${r.n}</span></td><td style="font-size:12px;font-weight:600;color:#2C6E1A">$${total.toFixed(2)}</td><td class="ab-cell"><div class="ab"><button class="xb" onclick="histCliente('${c.id}')" title="Historial">📋</button><button class="xb" onclick="editarCliente('${c.id}')" title="Editar">✏️</button><button class="xb" onclick="emitirCredito('${c.id}')" title="Emitir crédito">🎟️</button><button class="xb d btn-eliminar-admin" onclick="delCliente('${c.id}')" title="Eliminar">🗑</button></div></td></tr>`;
     }).join('')+'</tbody></table>';
   }
   applyRolePermissions();
@@ -2458,6 +2514,37 @@ async function seedInventario(){
     const obj={id:uid(),sku:it.sku,nombre:it.name,categoria:it.category,precio:it.price,stock:it.stock,min:it.min};
     await dbPut('inventario',obj);
     inventario.push(obj);
+  }
+}
+async function importarCatalogoPantallas(){
+  const seed=[{"sku":"PANT-IPHONE-11-INCELL-ECONOMICA","name":"Pantalla iPhone 11 Incell (económica)","category":"Pantallas iPhone","price":115.96,"stock":0,"min":0},{"sku":"PANT-IPHONE-11-PRO-INCELL-ECONOMICA","name":"Pantalla iPhone 11 Pro Incell (económica)","category":"Pantallas iPhone","price":117.63,"stock":0,"min":0},{"sku":"PANT-IPHONE-11-PRO-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 11 Pro OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":153.87,"stock":0,"min":0},{"sku":"PANT-IPHONE-11-PRO-MAX-INCELL-ECONOMICA","name":"Pantalla iPhone 11 Pro Max Incell (económica)","category":"Pantallas iPhone","price":117.63,"stock":0,"min":0},{"sku":"PANT-IPHONE-11-PRO-MAX-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 11 Pro Max OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":145.51,"stock":0,"min":0},{"sku":"PANT-IPHONE-12-MINI-INCELL-ECONOMICA","name":"Pantalla iPhone 12 Mini Incell (económica)","category":"Pantallas iPhone","price":129.34,"stock":0,"min":0},{"sku":"PANT-IPHONE-12-MINI-OLED-HARD-MEJOR-CALIDAD","name":"Pantalla iPhone 12 Mini OLED Hard (mejor calidad)","category":"Pantallas iPhone","price":154.99,"stock":0,"min":0},{"sku":"PANT-IPHONE-12-12-PRO-INCELL-ECONOMICA","name":"Pantalla iPhone 12/12 Pro Incell (económica)","category":"Pantallas iPhone","price":118.19,"stock":0,"min":0},{"sku":"PANT-IPHONE-12-12-PRO-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 12/12 Pro OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":147.18,"stock":0,"min":0},{"sku":"PANT-IPHONE-12-PRO-MAX-INCELL-ECONOMICA","name":"Pantalla iPhone 12 Pro Max Incell (económica)","category":"Pantallas iPhone","price":128.23,"stock":0,"min":0},{"sku":"PANT-IPHONE-12-PRO-MAX-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 12 Pro Max OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":153.87,"stock":0,"min":0},{"sku":"PANT-IPHONE-13-MINI-INCELL-ECONOMICA","name":"Pantalla iPhone 13 Mini Incell (económica)","category":"Pantallas iPhone","price":129.9,"stock":0,"min":0},{"sku":"PANT-IPHONE-13-MINI-OLED-PREMIUM-MEJOR-CALIDAD","name":"Pantalla iPhone 13 Mini OLED Premium (mejor calidad)","category":"Pantallas iPhone","price":228.58,"stock":0,"min":0},{"sku":"PANT-IPHONE-13-INCELL-ECONOMICA","name":"Pantalla iPhone 13 Incell (económica)","category":"Pantallas iPhone","price":120.42,"stock":0,"min":0},{"sku":"PANT-IPHONE-13-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 13 OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":153.31,"stock":0,"min":0},{"sku":"PANT-IPHONE-13-PRO-INCELL-ECONOMICA","name":"Pantalla iPhone 13 Pro Incell (económica)","category":"Pantallas iPhone","price":126.55,"stock":0,"min":0},{"sku":"PANT-IPHONE-13-PRO-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 13 Pro OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":158.89,"stock":0,"min":0},{"sku":"PANT-IPHONE-13-PRO-MAX-INCELL-ECONOMICA","name":"Pantalla iPhone 13 Pro Max Incell (económica)","category":"Pantallas iPhone","price":128.78,"stock":0,"min":0},{"sku":"PANT-IPHONE-13-PRO-MAX-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 13 Pro Max OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":149.97,"stock":0,"min":0},{"sku":"PANT-IPHONE-14-INCELL-ECONOMICA","name":"Pantalla iPhone 14 Incell (económica)","category":"Pantallas iPhone","price":121.54,"stock":0,"min":0},{"sku":"PANT-IPHONE-14-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 14 OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":152.76,"stock":0,"min":0},{"sku":"PANT-IPHONE-14-PLUS-INCELL-ECONOMICA","name":"Pantalla iPhone 14 Plus Incell (económica)","category":"Pantallas iPhone","price":126.55,"stock":0,"min":0},{"sku":"PANT-IPHONE-14-PLUS-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 14 Plus OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":149.97,"stock":0,"min":0},{"sku":"PANT-IPHONE-14-PRO-INCELL-ECONOMICA","name":"Pantalla iPhone 14 Pro Incell (económica)","category":"Pantallas iPhone","price":129.34,"stock":0,"min":0},{"sku":"PANT-IPHONE-14-PRO-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 14 Pro OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":154.43,"stock":0,"min":0},{"sku":"PANT-IPHONE-14-PRO-MAX-INCELL-ECONOMICA","name":"Pantalla iPhone 14 Pro Max Incell (económica)","category":"Pantallas iPhone","price":140.49,"stock":0,"min":0},{"sku":"PANT-IPHONE-14-PRO-MAX-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 14 Pro Max OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":156.66,"stock":0,"min":0},{"sku":"PANT-IPHONE-15-INCELL-ECONOMICA","name":"Pantalla iPhone 15 Incell (económica)","category":"Pantallas iPhone","price":124.32,"stock":0,"min":0},{"sku":"PANT-IPHONE-15-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 15 OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":154.43,"stock":0,"min":0},{"sku":"PANT-IPHONE-15-PLUS-INCELL-ECONOMICA","name":"Pantalla iPhone 15 Plus Incell (económica)","category":"Pantallas iPhone","price":126,"stock":0,"min":0},{"sku":"PANT-IPHONE-15-PLUS-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 15 Plus OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":160,"stock":0,"min":0},{"sku":"PANT-IPHONE-15-PRO-INCELL-ECONOMICA","name":"Pantalla iPhone 15 Pro Incell (económica)","category":"Pantallas iPhone","price":127.11,"stock":0,"min":0},{"sku":"PANT-IPHONE-15-PRO-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 15 Pro OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":154.43,"stock":0,"min":0},{"sku":"PANT-IPHONE-15-PRO-MAX-INCELL-ECONOMICA","name":"Pantalla iPhone 15 Pro Max Incell (económica)","category":"Pantallas iPhone","price":142.16,"stock":0,"min":0},{"sku":"PANT-IPHONE-15-PRO-MAX-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 15 Pro Max OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":153.87,"stock":0,"min":0},{"sku":"PANT-IPHONE-16-INCELL-ECONOMICA","name":"Pantalla iPhone 16 Incell (económica)","category":"Pantallas iPhone","price":126.55,"stock":0,"min":0},{"sku":"PANT-IPHONE-16-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 16 OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":155.54,"stock":0,"min":0},{"sku":"PANT-IPHONE-16-PLUS-INCELL-ECONOMICA","name":"Pantalla iPhone 16 Plus Incell (económica)","category":"Pantallas iPhone","price":133.8,"stock":0,"min":0},{"sku":"PANT-IPHONE-16-PLUS-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 16 Plus OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":163.91,"stock":0,"min":0},{"sku":"PANT-IPHONE-16-PRO-INCELL-ECONOMICA","name":"Pantalla iPhone 16 Pro Incell (económica)","category":"Pantallas iPhone","price":141.05,"stock":0,"min":0},{"sku":"PANT-IPHONE-16-PRO-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 16 Pro OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":179.52,"stock":0,"min":0},{"sku":"PANT-IPHONE-16-PRO-MAX-INCELL-ECONOMICA","name":"Pantalla iPhone 16 Pro Max Incell (económica)","category":"Pantallas iPhone","price":143.84,"stock":0,"min":0},{"sku":"PANT-IPHONE-16-PRO-MAX-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 16 Pro Max OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":206.28,"stock":0,"min":0},{"sku":"PANT-IPHONE-16E-INCELL-ECONOMICA","name":"Pantalla iPhone 16e Incell (económica)","category":"Pantallas iPhone","price":124.32,"stock":0,"min":0},{"sku":"PANT-IPHONE-16E-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 16e OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":154.99,"stock":0,"min":0},{"sku":"PANT-IPHONE-17-INCELL-ECONOMICA","name":"Pantalla iPhone 17 Incell (económica)","category":"Pantallas iPhone","price":153.87,"stock":0,"min":0},{"sku":"PANT-IPHONE-17-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 17 OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":179.52,"stock":0,"min":0},{"sku":"PANT-IPHONE-17-PRO-INCELL-ECONOMICA","name":"Pantalla iPhone 17 Pro Incell (económica)","category":"Pantallas iPhone","price":161.12,"stock":0,"min":0},{"sku":"PANT-IPHONE-17-PRO-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 17 Pro OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":179.52,"stock":0,"min":0},{"sku":"PANT-IPHONE-17-PRO-MAX-INCELL-ECONOMICA","name":"Pantalla iPhone 17 Pro Max Incell (económica)","category":"Pantallas iPhone","price":160.56,"stock":0,"min":0},{"sku":"PANT-IPHONE-17-PRO-MAX-OLED-SOFT-MEJOR-CALIDAD","name":"Pantalla iPhone 17 Pro Max OLED Soft (mejor calidad)","category":"Pantallas iPhone","price":210.18,"stock":0,"min":0},{"sku":"PANT-GALAXY-S20-LCD-INCELL-ECONOMICA","name":"Pantalla Galaxy S20 LCD Incell (económica)","category":"Pantallas Samsung","price":139.38,"stock":0,"min":0},{"sku":"PANT-GALAXY-S20-OLED-AFTERMARKET-MEJOR-CALIDAD","name":"Pantalla Galaxy S20 OLED Aftermarket (mejor calidad)","category":"Pantallas Samsung","price":183.98,"stock":0,"min":0},{"sku":"PANT-GALAXY-S20-PLUS-LCD-INCELL-ECONOMICA","name":"Pantalla Galaxy S20+ LCD Incell (económica)","category":"Pantallas Samsung","price":139.38,"stock":0,"min":0},{"sku":"PANT-GALAXY-S20-PLUS-OLED-AFTERMARKET-MEJOR-CALIDAD","name":"Pantalla Galaxy S20+ OLED Aftermarket (mejor calidad)","category":"Pantallas Samsung","price":172.83,"stock":0,"min":0},{"sku":"PANT-GALAXY-S20-ULTRA-LCD-INCELL-ECONOMICA","name":"Pantalla Galaxy S20 Ultra LCD Incell (económica)","category":"Pantallas Samsung","price":143.84,"stock":0,"min":0},{"sku":"PANT-GALAXY-S20-ULTRA-OLED-AFTERMARKET-MEJOR-CALIDAD","name":"Pantalla Galaxy S20 Ultra OLED Aftermarket (mejor calidad)","category":"Pantallas Samsung","price":188.44,"stock":0,"min":0},{"sku":"PANT-GALAXY-S20-FE-LCD-INCELL-ECONOMICA","name":"Pantalla Galaxy S20 FE LCD Incell (económica)","category":"Pantallas Samsung","price":128.23,"stock":0,"min":0},{"sku":"PANT-GALAXY-S20-FE-OLED-AFTERMARKET-MEJOR-CALIDAD","name":"Pantalla Galaxy S20 FE OLED Aftermarket (mejor calidad)","category":"Pantallas Samsung","price":144.95,"stock":0,"min":0},{"sku":"PANT-GALAXY-S21-LCD-INCELL-ECONOMICA","name":"Pantalla Galaxy S21 LCD Incell (económica)","category":"Pantallas Samsung","price":139.38,"stock":0,"min":0},{"sku":"PANT-GALAXY-S21-OLED-AFTERMARKET-MEJOR-CALIDAD","name":"Pantalla Galaxy S21 OLED Aftermarket (mejor calidad)","category":"Pantallas Samsung","price":183.98,"stock":0,"min":0},{"sku":"PANT-GALAXY-S21-PLUS-LCD-INCELL-ECONOMICA","name":"Pantalla Galaxy S21+ LCD Incell (económica)","category":"Pantallas Samsung","price":139.38,"stock":0,"min":0},{"sku":"PANT-GALAXY-S21-PLUS-OLED-AFTERMARKET-MEJOR-CALIDAD","name":"Pantalla Galaxy S21+ OLED Aftermarket (mejor calidad)","category":"Pantallas Samsung","price":166.14,"stock":0,"min":0},{"sku":"PANT-GALAXY-S21-ULTRA-LCD-INCELL-ECONOMICA","name":"Pantalla Galaxy S21 Ultra LCD Incell (económica)","category":"Pantallas Samsung","price":133.8,"stock":0,"min":0},{"sku":"PANT-GALAXY-S21-ULTRA-OLED-AFTERMARKET-MEJOR-CALIDAD","name":"Pantalla Galaxy S21 Ultra OLED Aftermarket (mejor calidad)","category":"Pantallas Samsung","price":183.98,"stock":0,"min":0},{"sku":"PANT-GALAXY-S21-FE-LCD-INCELL-ECONOMICA","name":"Pantalla Galaxy S21 FE LCD Incell (económica)","category":"Pantallas Samsung","price":133.8,"stock":0,"min":0},{"sku":"PANT-GALAXY-S21-FE-OLED-AFTERMARKET-MEJOR-CALIDAD","name":"Pantalla Galaxy S21 FE OLED Aftermarket (mejor calidad)","category":"Pantallas Samsung","price":150.53,"stock":0,"min":0},{"sku":"PANT-GALAXY-S22-LCD-INCELL-ECONOMICA","name":"Pantalla Galaxy S22 LCD Incell (económica)","category":"Pantallas Samsung","price":150.53,"stock":0,"min":0},{"sku":"PANT-GALAXY-S22-OLED-AFTERMARKET-MEJOR-CALIDAD","name":"Pantalla Galaxy S22 OLED Aftermarket (mejor calidad)","category":"Pantallas Samsung","price":217.43,"stock":0,"min":0},{"sku":"PANT-GALAXY-S22-PLUS-LCD-INCELL-ECONOMICA","name":"Pantalla Galaxy S22+ LCD Incell (económica)","category":"Pantallas Samsung","price":144.95,"stock":0,"min":0},{"sku":"PANT-GALAXY-S22-PLUS-OLED-AFTERMARKET-MEJOR-CALIDAD","name":"Pantalla Galaxy S22+ OLED Aftermarket (mejor calidad)","category":"Pantallas Samsung","price":167.25,"stock":0,"min":0},{"sku":"PANT-GALAXY-S22-ULTRA-LCD-INCELL-ECONOMICA","name":"Pantalla Galaxy S22 Ultra LCD Incell (económica)","category":"Pantallas Samsung","price":150.53,"stock":0,"min":0},{"sku":"PANT-GALAXY-S22-ULTRA-OLED-PRO-SOFT-MEJOR-CALIDAD","name":"Pantalla Galaxy S22 Ultra OLED Pro Soft (mejor calidad)","category":"Pantallas Samsung","price":234.15,"stock":0,"min":0},{"sku":"PANT-GALAXY-S23-LCD-INCELL-ECONOMICA","name":"Pantalla Galaxy S23 LCD Incell (económica)","category":"Pantallas Samsung","price":150.53,"stock":0,"min":0},{"sku":"PANT-GALAXY-S23-OLED-AFTERMARKET-MEJOR-CALIDAD","name":"Pantalla Galaxy S23 OLED Aftermarket (mejor calidad)","category":"Pantallas Samsung","price":208.51,"stock":0,"min":0},{"sku":"PANT-GALAXY-S23-PLUS-LCD-INCELL-ECONOMICA","name":"Pantalla Galaxy S23+ LCD Incell (económica)","category":"Pantallas Samsung","price":143.84,"stock":0,"min":0},{"sku":"PANT-GALAXY-S23-PLUS-OLED-AFTERMARKET-MEJOR-CALIDAD","name":"Pantalla Galaxy S23+ OLED Aftermarket (mejor calidad)","category":"Pantallas Samsung","price":172.83,"stock":0,"min":0},{"sku":"PANT-GALAXY-S23-ULTRA-LCD-INCELL-ECONOMICA","name":"Pantalla Galaxy S23 Ultra LCD Incell (económica)","category":"Pantallas Samsung","price":150.53,"stock":0,"min":0},{"sku":"PANT-GALAXY-S23-ULTRA-OLED-PRO-SOFT-MEJOR-CALIDAD","name":"Pantalla Galaxy S23 Ultra OLED Pro Soft (mejor calidad)","category":"Pantallas Samsung","price":230.81,"stock":0,"min":0},{"sku":"PANT-GALAXY-S23-FE-LCD-INCELL-ECONOMICA","name":"Pantalla Galaxy S23 FE LCD Incell (económica)","category":"Pantallas Samsung","price":143.84,"stock":0,"min":0},{"sku":"PANT-GALAXY-S23-FE-OLED-AFTERMARKET-MEJOR-CALIDAD","name":"Pantalla Galaxy S23 FE OLED Aftermarket (mejor calidad)","category":"Pantallas Samsung","price":150.53,"stock":0,"min":0},{"sku":"PANT-GALAXY-S24-LCD-INCELL-ECONOMICA","name":"Pantalla Galaxy S24 LCD Incell (económica)","category":"Pantallas Samsung","price":161.68,"stock":0,"min":0},{"sku":"PANT-GALAXY-S24-OLED-PLUS-SOFT-MEJOR-CALIDAD","name":"Pantalla Galaxy S24 OLED Plus Soft (mejor calidad)","category":"Pantallas Samsung","price":208.51,"stock":0,"min":0},{"sku":"PANT-GALAXY-S24-PLUS-LCD-INCELL-ECONOMICA","name":"Pantalla Galaxy S24+ LCD Incell (económica)","category":"Pantallas Samsung","price":143.84,"stock":0,"min":0},{"sku":"PANT-GALAXY-S24-PLUS-OLED-AFTERMARKET-MEJOR-CALIDAD","name":"Pantalla Galaxy S24+ OLED Aftermarket (mejor calidad)","category":"Pantallas Samsung","price":200.7,"stock":0,"min":0},{"sku":"PANT-GALAXY-S24-ULTRA-LCD-INCELL-ECONOMICA","name":"Pantalla Galaxy S24 Ultra LCD Incell (económica)","category":"Pantallas Samsung","price":150.53,"stock":0,"min":0},{"sku":"PANT-GALAXY-S24-ULTRA-OLED-PRO-SOFT-MEJOR-CALIDAD","name":"Pantalla Galaxy S24 Ultra OLED Pro Soft (mejor calidad)","category":"Pantallas Samsung","price":239.73,"stock":0,"min":0},{"sku":"PANT-GALAXY-S24-FE-LCD-INCELL-ECONOMICA","name":"Pantalla Galaxy S24 FE LCD Incell (económica)","category":"Pantallas Samsung","price":133.8,"stock":0,"min":0},{"sku":"PANT-GALAXY-S24-FE-OLED-AFTERMARKET-MEJOR-CALIDAD","name":"Pantalla Galaxy S24 FE OLED Aftermarket (mejor calidad)","category":"Pantallas Samsung","price":156.1,"stock":0,"min":0},{"sku":"PANT-GALAXY-S25-LCD-INCELL-ECONOMICA","name":"Pantalla Galaxy S25 LCD Incell (económica)","category":"Pantallas Samsung","price":172.83,"stock":0,"min":0},{"sku":"PANT-GALAXY-S25-OLED-PLUS-SOFT-MEJOR-CALIDAD","name":"Pantalla Galaxy S25 OLED Plus Soft (mejor calidad)","category":"Pantallas Samsung","price":217.43,"stock":0,"min":0},{"sku":"PANT-GALAXY-S25-PLUS-OLED-AFTERMARKET-MEJOR-CALIDAD","name":"Pantalla Galaxy S25+ OLED Aftermarket (mejor calidad)","category":"Pantallas Samsung","price":187.32,"stock":0,"min":0},{"sku":"PANT-GALAXY-S25-ULTRA-LCD-INCELL-ECONOMICA","name":"Pantalla Galaxy S25 Ultra LCD Incell (económica)","category":"Pantallas Samsung","price":158.33,"stock":0,"min":0},{"sku":"PANT-GALAXY-S25-ULTRA-OLED-PRO-SOFT-MEJOR-CALIDAD","name":"Pantalla Galaxy S25 Ultra OLED Pro Soft (mejor calidad)","category":"Pantallas Samsung","price":245.3,"stock":0,"min":0},{"sku":"PANT-GALAXY-S25-EDGE-OLED-AFTERMARKET-MEJOR-CALIDAD","name":"Pantalla Galaxy S25 Edge OLED Aftermarket (mejor calidad)","category":"Pantallas Samsung","price":267.6,"stock":0,"min":0},{"sku":"PANT-GALAXY-S25-FE-LCD-INCELL-ECONOMICA","name":"Pantalla Galaxy S25 FE LCD Incell (económica)","category":"Pantallas Samsung","price":143.84,"stock":0,"min":0},{"sku":"PANT-GALAXY-S25-FE-OLED-PLUS-SOFT-MEJOR-CALIDAD","name":"Pantalla Galaxy S25 FE OLED Plus Soft (mejor calidad)","category":"Pantallas Samsung","price":177.29,"stock":0,"min":0},{"sku":"PANT-GALAXY-S26-SERVICE-PACK-UNICA-DISPONIBLE","name":"Pantalla Galaxy S26 Service Pack (única disponible)","category":"Pantallas Samsung","price":262.03,"stock":0,"min":0},{"sku":"PANT-GALAXY-S26-PLUS-OLED-PLUS-SOFT-UNICA-DISPONIBLE","name":"Pantalla Galaxy S26+ OLED Plus Soft (única disponible)","category":"Pantallas Samsung","price":230.81,"stock":0,"min":0},{"sku":"PANT-GALAXY-S26-ULTRA-OLED-PLUS-SOFT-PENDIENTE-COTIZAR","name":"Pantalla Galaxy S26 Ultra OLED Plus Soft (PENDIENTE DE COTIZAR — actualizar precio)","category":"Pantallas Samsung","price":0,"stock":0,"min":0}];
+  const catsNuevas=["Pantallas iPhone","Pantallas Samsung"];
+  const btn=document.getElementById("import-pantallas-btn");
+  const msg=document.getElementById("import-pantallas-msg");
+  const viejas=inventario.filter(i=>catsNuevas.includes(i.categoria));
+  if(!confirm(`Esto eliminará ${viejas.length} producto(s) actuales en las categorías "Pantallas iPhone"/"Pantallas Samsung" y agregará ${seed.length} productos nuevos con el precio final (incluye mano de obra, envío e IVU). Los demás productos del inventario NO se tocan. ¿Continuar?`))return;
+  btn.disabled=true; btn.textContent="Procesando...";
+  msg.style.color="#888"; msg.textContent=`Eliminando ${viejas.length} producto(s) viejo(s)...`;
+  try{
+    for(const it of viejas){
+      await dbDelete("inventario",it.id);
+    }
+    inventario=inventario.filter(i=>!catsNuevas.includes(i.categoria));
+    for(let i=0;i<seed.length;i++){
+      const it=seed[i];
+      const obj={id:uid(),sku:it.sku,nombre:it.name,categoria:it.category,precio:it.price,stock:it.stock,min:it.min};
+      await dbPut("inventario",obj);
+      inventario.push(obj);
+      msg.textContent=`Agregando ${i+1}/${seed.length}...`;
+    }
+    renderInvCatOptions();renderInvStats();renderInventario();updateBadges();
+    btn.disabled=false; btn.textContent="🔄 Reemplazar pantallas con el catálogo nuevo";
+    msg.style.color="#2C6E1A";
+    msg.textContent=`✅ Listo: ${viejas.length} producto(s) viejo(s) eliminado(s), ${seed.length} agregados con precio final.`;
+  }catch(e){
+    btn.disabled=false; btn.textContent="🔄 Reemplazar pantallas con el catálogo nuevo";
+    msg.style.color="#c0392b";
+    msg.textContent="⚠️ Error: "+e.message+" (revisa tu conexión o permisos)";
   }
 }
 function invStatus(it){
@@ -2509,8 +2596,8 @@ function renderInventario(){
     el.innerHTML=list.map(it=>`<div class="inv-card">
       <div class="inv-card-top">
         <div class="inv-card-info">
-          <div class="inv-card-name">${it.nombre}</div>
-          <div class="inv-card-sub">${it.sku||'—'} · ${it.categoria}</div>
+          <div class="inv-card-name">${escHtml(it.nombre)}</div>
+          <div class="inv-card-sub">${escHtml(it.sku||'—')} · ${escHtml(it.categoria)}</div>
         </div>
         ${invStatusBadge(invStatus(it))}
       </div>
@@ -2534,8 +2621,8 @@ function renderInventario(){
   el.innerHTML=`<table class="tbl"><thead><tr><th>Producto</th><th style="width:160px">Categoría</th><th style="width:80px">Precio</th><th style="width:110px">Stock</th><th style="width:70px">Mín.</th><th style="width:100px">Estado</th><th style="width:130px">Acciones</th></tr></thead><tbody>`+
   list.map(it=>{
     return `<tr>
-      <td style="font-size:13px;font-weight:500">${it.nombre}<br><span style="font-size:11px;opacity:.6">${it.sku||'—'}</span></td>
-      <td style="font-size:12px;white-space:normal">${it.categoria}</td>
+      <td style="font-size:13px;font-weight:500">${escHtml(it.nombre)}<br><span style="font-size:11px;opacity:.6">${escHtml(it.sku||'—')}</span></td>
+      <td style="font-size:12px;white-space:normal">${escHtml(it.categoria)}</td>
       <td style="font-size:12px">$${Number(it.precio).toFixed(2)}</td>
       <td><div class="ab" style="align-items:center">
         <button class="xb" style="padding:3px 8px" onclick="ajustarStock('${it.id}',-1)">−</button>
@@ -3015,7 +3102,7 @@ function renderVentasHist(){
         <span class="venta-card-fecha">${new Date(v.fecha).toLocaleString('es-PR')}</span>
         <strong>$${Number(v.total).toFixed(2)}</strong>
       </div>
-      <div class="venta-card-mid">👤 ${v.cliente} · ${v.items.reduce((s,i)=>s+i.cantidad,0)} unid. · ${fmtPago(v)}</div>
+      <div class="venta-card-mid">👤 ${escHtml(v.cliente)} · ${v.items.reduce((s,i)=>s+i.cantidad,0)} unid. · ${fmtPago(v)}</div>
       <div class="venta-card-actions">
         <button class="xb" onclick="showVentaReceipt('${v.id}')">🧾 Ver</button>
         <button class="xb btn-eliminar-admin" onclick="editarVenta('${v.id}')">✏️ Editar</button>
@@ -3028,7 +3115,7 @@ function renderVentasHist(){
   el.innerHTML='<table class="tbl"><thead><tr><th>Fecha</th><th>Cliente</th><th>Items</th><th>Total</th><th style="width:80px"></th></tr></thead><tbody>'+
     list.map(v=>`<tr>
       <td style="font-size:12px">${new Date(v.fecha).toLocaleString('es-PR')}</td>
-      <td style="font-size:12px">${v.cliente}</td>
+      <td style="font-size:12px">${escHtml(v.cliente)}</td>
       <td style="font-size:12px">${v.items.reduce((s,i)=>s+i.cantidad,0)} unid.</td>
       <td style="font-size:12px;font-weight:600">$${Number(v.total).toFixed(2)}</td>
       <td><button class="xb" style="padding:3px 8px" onclick="showVentaReceipt('${v.id}')">🧾 Ver</button> <button class="xb btn-eliminar-admin" style="padding:3px 8px" onclick="editarVenta('${v.id}')">✏️ Editar</button> <button class="xb d btn-eliminar-admin" style="padding:3px 8px" onclick="borrarVenta('${v.id}')">🗑</button></td>
@@ -3042,17 +3129,17 @@ function showVentaReceipt(id){
   const metodo=fmtPago(v);
   document.getElementById('receipt-venta-content').innerHTML=`
     <div class="receipt">
-      ${businessLogo?`<div style="text-align:center;margin-bottom:6px"><img src="${businessLogo}" style="max-height:50px;max-width:160px"></div>`:''}
-      <div class="r-title">${(businessName||'JJ Electronic Repair').toUpperCase()}</div>
-      ${businessTel?`<div class="r-sub">Tel: ${businessTel}</div>`:''}
-      ${businessDir?`<div class="r-sub">${businessDir}</div>`:''}
-      <div class="r-sub">${fecha}</div>
+      ${businessLogo?`<div style="text-align:center;margin-bottom:6px"><img src="${escHtml(businessLogo)}" style="max-height:50px;max-width:160px"></div>`:''}
+      <div class="r-title">${escHtml((businessName||'JJ Electronic Repair').toUpperCase())}</div>
+      ${businessTel?`<div class="r-sub">Tel: ${escHtml(businessTel)}</div>`:''}
+      ${businessDir?`<div class="r-sub">${escHtml(businessDir)}</div>`:''}
+      <div class="r-sub">${escHtml(fecha)}</div>
       <hr class="r-sep">
-      <div class="r-row"><span>Cliente:</span><span><strong>${v.cliente}</strong></span></div>
-      ${v.tel?`<div class="r-row"><span>Tel:</span><span>${v.tel}</span></div>`:''}
+      <div class="r-row"><span>Cliente:</span><span><strong>${escHtml(v.cliente)}</strong></span></div>
+      ${v.tel?`<div class="r-row"><span>Tel:</span><span>${escHtml(v.tel)}</span></div>`:''}
       <hr class="r-sep">
       <div style="font-size:11px;font-weight:700;margin-bottom:4px">PRODUCTOS:</div>
-      ${v.items.map(i=>`<div class="r-row" style="font-size:12px"><span>${i.cantidad}x ${i.nombre}</span><span>$${(i.precio*i.cantidad).toFixed(2)}</span></div>`).join('')}
+      ${v.items.map(i=>`<div class="r-row" style="font-size:12px"><span>${i.cantidad}x ${escHtml(i.nombre)}</span><span>$${(i.precio*i.cantidad).toFixed(2)}</span></div>`).join('')}
       <hr class="r-sep">
       ${v.ivu?`<div class="r-row"><span>Subtotal:</span><span>$${Number(v.subtotal).toFixed(2)}</span></div>
       <div class="r-row"><span>IVU (11.50%):</span><span>$${Number(v.ivuAmt).toFixed(2)}</span></div>
@@ -3060,7 +3147,7 @@ function showVentaReceipt(id){
       <div class="r-total"><span>TOTAL:</span><span>$${Number(v.total).toFixed(2)}</span></div>
       <div class="r-row"><span>Método:</span><span><strong>${metodo}</strong></span></div>
       <hr class="r-sep">
-      <div class="r-foot">¡Gracias por su compra!<br>${businessName||'JJ Electronic Repair'}</div>
+      <div class="r-foot">¡Gracias por su compra!<br>${escHtml(businessName||'JJ Electronic Repair')}</div>
     </div>`;
   openModal('modal-rec-venta');
 }
@@ -3111,7 +3198,7 @@ function emitirCredito(cid){
   const vs=ventas.filter(v=>v.cid===cid).sort((a,b)=>new Date(b.fecha)-new Date(a.fecha));
   const sel=document.getElementById('credito-ref');
   sel.innerHTML='<option value="">— Sin referencia —</option>'+
-    ks.map(c=>`<option value="rep:${c.id}">🔧 ${fmtD(c.fecha)} — ${c.modelo} ($${Number(c.precio).toFixed(2)})</option>`).join('')+
+    ks.map(c=>`<option value="rep:${c.id}">🔧 ${fmtD(c.fecha)} — ${escHtml(c.modelo)} ($${Number(c.precio).toFixed(2)})</option>`).join('')+
     vs.map(v=>`<option value="venta:${v.id}">🛒 ${fmtD(v.fecha.slice(0,10))} — Venta ($${Number(v.total).toFixed(2)})</option>`).join('');
   openModal('modal-credito');
 }
@@ -3139,20 +3226,20 @@ function showCreditoReceipt(id){
   const fecha=new Date(k.fecha).toLocaleString('es-PR');
   document.getElementById('receipt-credito-content').innerHTML=`
     <div class="receipt">
-      ${businessLogo?`<div style="text-align:center;margin-bottom:6px"><img src="${businessLogo}" style="max-height:50px;max-width:160px"></div>`:''}
-      <div class="r-title">${(businessName||'JJ Electronic Repair').toUpperCase()}</div>
-      ${businessTel?`<div class="r-sub">Tel: ${businessTel}</div>`:''}
-      ${businessDir?`<div class="r-sub">${businessDir}</div>`:''}
-      <div class="r-sub">${fecha}</div>
+      ${businessLogo?`<div style="text-align:center;margin-bottom:6px"><img src="${escHtml(businessLogo)}" style="max-height:50px;max-width:160px"></div>`:''}
+      <div class="r-title">${escHtml((businessName||'JJ Electronic Repair').toUpperCase())}</div>
+      ${businessTel?`<div class="r-sub">Tel: ${escHtml(businessTel)}</div>`:''}
+      ${businessDir?`<div class="r-sub">${escHtml(businessDir)}</div>`:''}
+      <div class="r-sub">${escHtml(fecha)}</div>
       <hr class="r-sep">
-      <div class="r-row"><span>Cliente:</span><span><strong>${cl?cl.nombre:'—'}</strong></span></div>
-      ${cl&&cl.tel?`<div class="r-row"><span>Tel:</span><span>${cl.tel}</span></div>`:''}
+      <div class="r-row"><span>Cliente:</span><span><strong>${cl?escHtml(cl.nombre):'—'}</strong></span></div>
+      ${cl&&cl.tel?`<div class="r-row"><span>Tel:</span><span>${escHtml(cl.tel)}</span></div>`:''}
       <hr class="r-sep">
-      <div class="r-row"><span>Motivo:</span><span>${k.motivo}</span></div>
+      <div class="r-row"><span>Motivo:</span><span>${escHtml(k.motivo)}</span></div>
       <div class="r-total"><span>CRÉDITO:</span><span>$${Number(k.monto).toFixed(2)}</span></div>
       <hr class="r-sep">
       <div style="font-size:11px;opacity:.75;text-align:center">Este crédito queda disponible en la cuenta del cliente para usarse en compras o reparaciones futuras.</div>
-      <div class="r-foot">${businessName||'JJ Electronic Repair'}</div>
+      <div class="r-foot">${escHtml(businessName||'JJ Electronic Repair')}</div>
     </div>`;
   openModal('modal-rec-credito');
 }
@@ -3232,7 +3319,14 @@ async function guardarCaso(){
   const pwEquipoCifrado=await cifrarPwEquipo(pwEquipoPlano);
   const ahora=new Date();
   const c={id:uid(),cid,tipo,modelo,serial:document.getElementById('nc-ser').value.trim(),pwEquipo:pwEquipoCifrado,prob,precio,precioBase:basePrice,ivu:applyTax,pago:document.getElementById('nc-pago').value,tipoPago:document.getElementById('nc-tipopago').value,estado:'recibido',fecha:ahora.toISOString().slice(0,10),horaIngreso:ahora.toLocaleTimeString('es-PR',{hour:'2-digit',minute:'2-digit'}),notas:[],fotos:[...ncFotos]};
-  await dbPut('casos',c);casos.push(c);
+  try{
+    await dbPut('casos',c);
+  }catch(e){
+    console.error('Error guardando caso nuevo:', e);
+    alert('❌ No se pudo guardar el caso (revisa tu conexión a internet). NO se creó — el formulario sigue con tus datos, intenta de nuevo.');
+    return;
+  }
+  casos.push(c);
   await addModelo(modelo);
   ncFotos=[];renderNcPhotoGrid();
   ['nc-mod','nc-ser','nc-pw','nc-prob','nc-pre'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
@@ -3267,7 +3361,7 @@ function verDetalle(id){
   go('detalle');
   const ini=cl.nombre.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
   const notasHTML=(c.notas||[]).map((n,i)=>fmtNotaTag(n,i,c.id)).join('')||'<span style="font-size:12px;opacity:.5">Sin notas</span>';
-  const fotosHTML=(c.fotos||[]).map((f,i)=>`<div class="photo-item"><img src="${f}" class="photo-thumb" onclick="verFotoGrande('${f}')" title="Ver foto"><button class="photo-del" onclick="event.stopPropagation();delFoto('${c.id}',${i})" title="Eliminar foto">✕</button></div>`).join('');
+  const fotosHTML=(c.fotos||[]).map((f,i)=>`<div class="photo-item"><img src="${escHtml(f)}" class="photo-thumb" onclick="verFotoGrande('${f.replace(/'/g,"\\'")}')" title="Ver foto"><button class="photo-del" onclick="event.stopPropagation();delFoto('${c.id}',${i})" title="Eliminar foto">✕</button></div>`).join('');
   document.getElementById('detalle-body').innerHTML=`
   <div class="det-grid">
     <div>
@@ -3275,15 +3369,15 @@ function verDetalle(id){
         <div class="phead">👤 Cliente y equipo</div>
         <div style="padding:12px">
           <div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:7px;margin-bottom:12px" class="sbar" style="border:none">
-            <div class="avt">${ini}</div>
-            <div><div style="font-size:14px;font-weight:600">${cl.nombre}</div><div style="font-size:12px;opacity:.7">${cl.tel}${cl.email?' · '+cl.email:''}</div></div>
+            <div class="avt">${escHtml(ini)}</div>
+            <div><div style="font-size:14px;font-weight:600">${escHtml(cl.nombre)}</div><div style="font-size:12px;opacity:.7">${escHtml(cl.tel)}${cl.email?' · '+escHtml(cl.email):''}</div></div>
           </div>
-          <div class="det-row"><span class="det-l">Equipo</span><span class="det-v">${ico(c.tipo)} ${c.modelo}</span></div>
-          <div class="det-row"><span class="det-l">Tipo</span><span class="det-v">${c.tipo}</span></div>
-          ${c.serial?`<div class="det-row"><span class="det-l">Serial</span><span class="det-v">${c.serial}</span></div>`:''}
+          <div class="det-row"><span class="det-l">Equipo</span><span class="det-v">${ico(c.tipo)} ${escHtml(c.modelo)}</span></div>
+          <div class="det-row"><span class="det-l">Tipo</span><span class="det-v">${escHtml(c.tipo)}</span></div>
+          ${c.serial?`<div class="det-row"><span class="det-l">Serial</span><span class="det-v">${escHtml(c.serial)}</span></div>`:''}
           ${c.pwEquipo?`<div class="det-row"><span class="det-l">Contraseña equipo</span><span class="det-v" id="pw-equipo-val-${c.id}" style="font-family:monospace;background:rgba(0,0,0,.08);padding:2px 8px;border-radius:4px">🔓 Cargando...</span></div>`:''}
-          <div class="det-row"><span class="det-l">Fecha entrada</span><span class="det-v">${fmtD(c.fecha)}${c.horaIngreso?' — '+c.horaIngreso:''}</span></div>
-          <div class="det-row"><span class="det-l">Problema</span><span class="det-v" style="max-width:55%;font-weight:400;white-space:normal;text-align:right">${c.prob}</span></div>
+          <div class="det-row"><span class="det-l">Fecha entrada</span><span class="det-v">${fmtD(c.fecha)}${c.horaIngreso?' — '+escHtml(c.horaIngreso):''}</span></div>
+          <div class="det-row"><span class="det-l">Problema</span><span class="det-v" style="max-width:55%;font-weight:400;white-space:normal;text-align:right">${escHtml(c.prob)}</span></div>
         </div>
       </div>
       <div class="pcard">
@@ -3302,7 +3396,7 @@ function verDetalle(id){
         <div style="padding:10px 12px;min-height:44px;line-height:2" id="note-list-${c.id}">${notasHTML}</div>
         <div style="display:flex;gap:6px;padding:10px 12px;border-top:1px solid rgba(0,0,0,.08)">
           <input type="text" id="note-inp-${c.id}" placeholder="Agregar nota técnica..." style="flex:1;font-size:12px;padding:7px 9px;border:1px solid var(--line-light);border-radius:5px;outline:none" onkeydown="if(event.key==='Enter')addNota('${c.id}')">
-          <button class="btn-b" style="padding:7px 12px;font-size:12px" onclick="addNota('${c.id}')">➕</button>
+          <button class="btn-b" id="note-add-${c.id}" style="padding:7px 12px;font-size:12px" onclick="addNota('${c.id}')">➕</button>
         </div>
       </div>
       <div class="pcard">
@@ -3370,8 +3464,8 @@ function verDetalle(id){
 // Formatea una nota para mostrar como tag (compatible con notas viejas en string)
 function fmtNotaTag(n, i, cid){
   const texto = typeof n === 'string' ? n : n.texto;
-  const meta  = typeof n === 'object' && n.fecha ? `<span style="font-size:10px;opacity:.6;margin-left:4px">${n.fecha} ${n.hora||''}</span>` : '';
-  return `<span class="note-tag">${texto}${meta}<button class="note-del" onclick="delNota('${cid}',${i})">✕</button></span>`;
+  const meta  = typeof n === 'object' && n.fecha ? `<span style="font-size:10px;opacity:.6;margin-left:4px">${escHtml(n.fecha)} ${escHtml(n.hora||'')}</span>` : '';
+  return `<span class="note-tag">${escHtml(texto)}${meta}<button class="note-del" onclick="delNota('${cid}',${i})">✕</button></span>`;
 }
 // Formatea una nota para texto plano (recibo, WhatsApp, PDF)
 function fmtNotaTexto(n){
@@ -3382,28 +3476,84 @@ async function addNota(cid){
   const inp=document.getElementById('note-inp-'+cid);
   const txt=inp.value.trim();if(!txt)return;
   const c=casos.find(x=>x.id===cid);if(!c)return;
-  if(!c.notas)c.notas=[];
   const ahora=new Date();
   const nota={
     texto:txt,
     fecha:ahora.toLocaleDateString('es-PR'),
     hora:ahora.toLocaleTimeString('es-PR',{hour:'2-digit',minute:'2-digit'})
   };
-  c.notas.push(nota);await dbPut('casos',c);inp.value='';
-  const list=document.getElementById('note-list-'+cid);
-  if(list) list.innerHTML=c.notas.map((n,i)=>fmtNotaTag(n,i,cid)).join('');
+  const btn=document.getElementById('note-add-'+cid);
+  if(btn) btn.disabled=true;
+  try{
+    // Guardado ATÓMICO con arrayUnion: suma la nota directamente en Firestore
+    // sin reescribir el caso completo. Así, si otra persona agrega otra nota
+    // casi al mismo tiempo desde otro dispositivo, ninguna de las dos se pierde
+    // (a diferencia de dbPut, que sobreescribe todo el documento y podría
+    // borrar en silencio la nota que el otro acababa de guardar).
+    await col('casos').doc(String(c.id)).update({
+      notas: firebase.firestore.FieldValue.arrayUnion(nota)
+    });
+    if(!c.notas)c.notas=[];
+    c.notas.push(nota); // reflejar localmente solo DESPUÉS de confirmar el guardado
+    inp.value='';
+    const list=document.getElementById('note-list-'+cid);
+    if(list) list.innerHTML=c.notas.map((n,i)=>fmtNotaTag(n,i,cid)).join('');
+    // Si este caso ya tiene QR de seguimiento activo, el cliente debe ver
+    // la nota nueva también — igual que en abrirQR/showReceipt, se verifica
+    // de verdad en vez de asumir que se sincronizó.
+    if(c.trackingCode){
+      const ok = await syncTrackingMirror(c);
+      if(!ok) console.warn('Nota guardada, pero no se pudo actualizar lo que ve el cliente en su enlace de seguimiento.');
+    }
+  }catch(e){
+    console.error('Error guardando nota:', e);
+    alert('⚠️ No se pudo guardar la nota (revisa tu conexión a internet). El texto sigue en el cuadro — intenta de nuevo.');
+    // No se borra inp.value ni se toca c.notas: el usuario puede reintentar
+    // sin haber perdido lo que escribió.
+  }finally{
+    if(btn) btn.disabled=false;
+  }
 }
 async function delNota(cid,idx){
   const c=casos.find(x=>x.id===cid);if(!c||!c.notas)return;
-  c.notas.splice(idx,1);await dbPut('casos',c);
-  const list=document.getElementById('note-list-'+cid);
-  if(list) list.innerHTML=c.notas.length?c.notas.map((n,i)=>fmtNotaTag(n,i,cid)).join(''):'<span style="font-size:12px;opacity:.5">Sin notas</span>';
+  const nota=c.notas[idx];if(!nota)return;
+  try{
+    // Igual que al agregar: se elimina de forma atómica por valor exacto,
+    // sin reescribir el caso completo ni arriesgar pisar notas de otra persona.
+    await col('casos').doc(String(c.id)).update({
+      notas: firebase.firestore.FieldValue.arrayRemove(nota)
+    });
+    c.notas.splice(idx,1);
+    const list=document.getElementById('note-list-'+cid);
+    if(list) list.innerHTML=c.notas.length?c.notas.map((n,i)=>fmtNotaTag(n,i,cid)).join(''):'<span style="font-size:12px;opacity:.5">Sin notas</span>';
+    if(c.trackingCode) await syncTrackingMirror(c);
+  }catch(e){
+    console.error('Error eliminando nota:', e);
+    alert('⚠️ No se pudo eliminar la nota (revisa tu conexión a internet). Intenta de nuevo.');
+  }
 }
 async function cambEst(id,est){
   const c=casos.find(x=>x.id===id);if(!c)return;
+  const estadoAnterior=c.estado;
   const eraListo=c.estado==='listo';
   c.estado=est;
-  await dbPut('casos',c);
+  try{
+    await dbPut('casos',c);
+  }catch(e){
+    console.error('Error cambiando estado del caso:', e);
+    c.estado=estadoAnterior; // revertir: no fingir que se guardó si no se guardó
+    alert('⚠️ No se pudo guardar el cambio de estado (revisa tu conexión a internet). Intenta de nuevo.');
+    verDetalle(id);
+    return;
+  }
+  // dbPut ya intenta sincronizar lo que ve el cliente en su enlace de
+  // seguimiento, pero falla en silencio para no bloquear el guardado del
+  // caso. Este es el dato que más le importa al cliente ver actualizado,
+  // así que aquí sí lo verificamos de verdad.
+  if(c.trackingCode){
+    const ok = await syncTrackingMirror(c);
+    if(!ok) console.warn('El estado se guardó, pero el cliente podría estar viendo un estado desactualizado en su enlace de seguimiento.');
+  }
   verDetalle(id);updateBadges();
   // Si el caso recién pasó a "listo" (y no lo estaba ya), ofrecemos
   // notificar al cliente por WhatsApp con la plantilla correspondiente.
@@ -3417,7 +3567,7 @@ function piezasHTML(c){
   const piezas=c.piezas||[];
   if(!piezas.length) return '<span style="font-size:12px;opacity:.5">Ninguna pieza registrada</span>';
   return '<table class="tbl" style="font-size:12px"><thead><tr><th>Pieza</th><th style="width:50px">Cant.</th><th style="width:70px">Precio</th><th style="width:40px"></th></tr></thead><tbody>'+
-    piezas.map((p,i)=>`<tr><td>${p.nombre}</td><td style="text-align:center">${p.cantidad}</td><td>$${Number(p.precio).toFixed(2)}</td><td><button class="xb d" style="padding:3px 7px" onclick="delPieza('${c.id}',${i})">🗑</button></td></tr>`).join('')+
+    piezas.map((p,i)=>`<tr><td>${escHtml(p.nombre)}</td><td style="text-align:center">${p.cantidad}</td><td>$${Number(p.precio).toFixed(2)}</td><td><button class="xb d" style="padding:3px 7px" onclick="delPieza('${c.id}',${i})">🗑</button></td></tr>`).join('')+
     '</tbody></table>';
 }
 async function addPieza(cid){
@@ -3444,17 +3594,45 @@ async function addPieza(cid){
   if(item.stock<cantidad){
     if(!confirm(`⚠️ Solo quedan ${item.stock} en stock de "${item.nombre}". ¿Usar igual ${cantidad} (el stock quedará en negativo)?`))return;
   }
-  item.stock=Number(item.stock)-cantidad;
-  await dbPut('inventario',item);
-  if(!c.piezas)c.piezas=[];
-  c.piezas.push({id:item.id,nombre:item.nombre,sku:item.sku||'',cantidad,precio:item.precio});
-  // Sumar el costo de la pieza al precio del caso (recalculando IVU si aplica)
-  const costoPieza=Number(item.precio)*cantidad;
-  const baseActual=c.precioBase!=null?Number(c.precioBase):Number(c.precio)||0;
-  const nuevaBase=+(baseActual+costoPieza).toFixed(2);
-  c.precioBase=nuevaBase;
-  c.precio=c.ivu?+(nuevaBase*1.115).toFixed(2):nuevaBase;
-  await dbPut('casos',c);
+
+  const itemRef=col('inventario').doc(String(item.id));
+  const casoRef=col('casos').doc(String(c.id));
+  const piezaNueva={id:item.id,nombre:item.nombre,sku:item.sku||'',cantidad,precio:item.precio};
+
+  // Transacción: lee el stock y precio REALES del servidor (no la copia local,
+  // que podría estar desactualizada si alguien más editó el caso o la pieza
+  // hace un segundo) y escribe todo junto de forma atómica. Si dos personas
+  // agregan piezas casi al mismo tiempo, Firestore reintenta automáticamente
+  // en vez de dejar que una le pise el cambio a la otra.
+  let resultado;
+  try{
+    resultado = await fsDB.runTransaction(async (tx)=>{
+      const [itemSnap, casoSnap] = await Promise.all([tx.get(itemRef), tx.get(casoRef)]); // todas las lecturas ANTES de cualquier escritura
+      if(!itemSnap.exists) throw new Error('La pieza ya no existe en el inventario.');
+      if(!casoSnap.exists) throw new Error('El caso ya no existe.');
+      const itemData=itemSnap.data(), casoData=casoSnap.data();
+      const nuevoStock=Number(itemData.stock)-cantidad;
+      const costoPieza=Number(item.precio)*cantidad;
+      const baseActual=casoData.precioBase!=null?Number(casoData.precioBase):Number(casoData.precio)||0;
+      const nuevaBase=+(baseActual+costoPieza).toFixed(2);
+      const nuevoPrecio=casoData.ivu?+(nuevaBase*1.115).toFixed(2):nuevaBase;
+      const nuevasPiezas=[...(casoData.piezas||[]),piezaNueva];
+      tx.update(itemRef,{stock:nuevoStock});
+      tx.update(casoRef,{piezas:nuevasPiezas,precioBase:nuevaBase,precio:nuevoPrecio});
+      return {nuevoStock,nuevaBase,nuevoPrecio,nuevasPiezas};
+    });
+  }catch(e){
+    console.error('Error agregando pieza:',e);
+    alert('⚠️ No se pudo agregar la pieza: '+e.message+'\n\nNo se guardó ningún cambio, intenta de nuevo.');
+    return;
+  }
+
+  // Reflejar localmente SOLO después de confirmar que el servidor lo guardó
+  item.stock=resultado.nuevoStock;
+  c.piezas=resultado.nuevasPiezas;
+  c.precioBase=resultado.nuevaBase;
+  c.precio=resultado.nuevoPrecio;
+  if(c.trackingCode) await syncTrackingMirror(c);
   inp.value='';cantInp.value='1';
   verDetalle(cid);updateBadges();
 }
@@ -3462,20 +3640,64 @@ async function delPieza(cid,idx){
   const c=casos.find(x=>x.id===cid);if(!c||!c.piezas)return;
   const p=c.piezas[idx];if(!p)return;
   if(!confirm(`¿Quitar "${p.nombre}" de este caso? El stock se devolverá al inventario.`))return;
-  const item=inventario.find(x=>x.id===p.id);
-  if(item){item.stock=Number(item.stock)+Number(p.cantidad);await dbPut('inventario',item);}
-  c.piezas.splice(idx,1);
-  // Restar el costo de la pieza del precio del caso (recalculando IVU si aplica)
-  const costoPieza=Number(p.precio)*Number(p.cantidad);
-  const baseActual=c.precioBase!=null?Number(c.precioBase):Number(c.precio)||0;
-  const nuevaBase=Math.max(0,+(baseActual-costoPieza).toFixed(2));
-  c.precioBase=nuevaBase;
-  c.precio=c.ivu?+(nuevaBase*1.115).toFixed(2):nuevaBase;
-  await dbPut('casos',c);
+
+  const casoRef=col('casos').doc(String(c.id));
+  const itemRef=p.id?col('inventario').doc(String(p.id)):null;
+
+  let resultado;
+  try{
+    resultado = await fsDB.runTransaction(async (tx)=>{
+      // Todas las lecturas primero (regla de Firestore: no se puede leer
+      // después de escribir dentro de una misma transacción)
+      const casoSnap = await tx.get(casoRef);
+      const itemSnap = itemRef ? await tx.get(itemRef) : null;
+      if(!casoSnap.exists) throw new Error('El caso ya no existe.');
+      const casoData=casoSnap.data();
+      const piezasActuales=casoData.piezas||[];
+      const idxServer=piezasActuales.findIndex(x=>x.id===p.id&&x.nombre===p.nombre&&Number(x.cantidad)===Number(p.cantidad)&&Number(x.precio)===Number(p.precio));
+      const nuevasPiezas=idxServer>-1?[...piezasActuales.slice(0,idxServer),...piezasActuales.slice(idxServer+1)]:piezasActuales;
+      const costoPieza=Number(p.precio)*Number(p.cantidad);
+      const baseActual=casoData.precioBase!=null?Number(casoData.precioBase):Number(casoData.precio)||0;
+      const nuevaBase=Math.max(0,+(baseActual-costoPieza).toFixed(2));
+      const nuevoPrecio=casoData.ivu?+(nuevaBase*1.115).toFixed(2):nuevaBase;
+      tx.update(casoRef,{piezas:nuevasPiezas,precioBase:nuevaBase,precio:nuevoPrecio});
+      let nuevoStock=null;
+      if(itemSnap && itemSnap.exists){
+        nuevoStock=Number(itemSnap.data().stock)+Number(p.cantidad);
+        tx.update(itemRef,{stock:nuevoStock});
+      }
+      return {nuevaBase,nuevoPrecio,nuevasPiezas,nuevoStock};
+    });
+  }catch(e){
+    console.error('Error quitando pieza:',e);
+    alert('⚠️ No se pudo quitar la pieza: '+e.message+'\n\nNo se guardó ningún cambio, intenta de nuevo.');
+    return;
+  }
+
+  c.piezas=resultado.nuevasPiezas;
+  c.precioBase=resultado.nuevaBase;
+  c.precio=resultado.nuevoPrecio;
+  if(resultado.nuevoStock!=null){
+    const item=inventario.find(x=>x.id===p.id);
+    if(item) item.stock=resultado.nuevoStock;
+  }
+  if(c.trackingCode) await syncTrackingMirror(c);
   verDetalle(cid);updateBadges();
 }
-async function cambPago(id,pago){const c=casos.find(x=>x.id===id);if(!c)return;c.pago=pago;await dbPut('casos',c);verDetalle(id)}
-async function cambTipoPago(id,tipo){const c=casos.find(x=>x.id===id);if(!c)return;c.tipoPago=tipo;await dbPut('casos',c);verDetalle(id)}
+async function cambPago(id,pago){
+  const c=casos.find(x=>x.id===id);if(!c)return;
+  const anterior=c.pago; c.pago=pago;
+  try{ await dbPut('casos',c); }
+  catch(e){ console.error('Error cambiando estado de pago:',e); c.pago=anterior; alert('⚠️ No se pudo guardar (revisa tu conexión). Intenta de nuevo.'); }
+  verDetalle(id);
+}
+async function cambTipoPago(id,tipo){
+  const c=casos.find(x=>x.id===id);if(!c)return;
+  const anterior=c.tipoPago; c.tipoPago=tipo;
+  try{ await dbPut('casos',c); }
+  catch(e){ console.error('Error cambiando método de pago:',e); c.tipoPago=anterior; alert('⚠️ No se pudo guardar (revisa tu conexión). Intenta de nuevo.'); }
+  verDetalle(id);
+}
 
 // ── PRECIO ─────────────────────────────────────────────────────
 function calcNcTotal(){
@@ -3515,9 +3737,18 @@ async function guardarPrecio(){
   const applyTax=document.getElementById('precio-tax').checked;
   const total=applyTax?+(base*1.115).toFixed(2):base;
   const tp=document.getElementById('precio-tipopago');
+  const anteriores={precioBase:c.precioBase,ivu:c.ivu,precio:c.precio,tipoPago:c.tipoPago};
   c.precioBase=base;c.ivu=applyTax;c.precio=total;
   if(tp)c.tipoPago=tp.value;
-  await dbPut('casos',c);closeModal('modal-precio');
+  try{
+    await dbPut('casos',c);
+  }catch(e){
+    console.error('Error guardando precio:',e);
+    Object.assign(c,anteriores);
+    alert('⚠️ No se pudo guardar el precio (revisa tu conexión a internet). Intenta de nuevo.');
+    return;
+  }
+  closeModal('modal-precio');
   const d=document.getElementById('precio-display-'+c.id);if(d)d.textContent='$'+total.toFixed(2);
   verDetalle(c.id);
 }
@@ -3592,8 +3823,14 @@ async function savePhoto(){
     if(!c.fotos)c.fotos=[];
     if(c.fotos.length>=6){ alert('⚠️ Máximo 6 fotos por caso (límite de la base de datos en la nube). Elimina alguna foto antes de agregar otra.'); closeCam(); return; }
     c.fotos.push(comprimida);
-    try{ await dbPut('casos',c); }
+    try{
+      // arrayUnion: agrega SOLO esta foto sin reescribir el caso completo,
+      // así dos fotos agregadas casi al mismo tiempo desde dispositivos
+      // distintos no se pisan entre sí.
+      await col('casos').doc(String(c.id)).update({ fotos: firebase.firestore.FieldValue.arrayUnion(comprimida) });
+    }
     catch(e){ alert('❌ No se pudo guardar la foto (puede ser muy grande). Intenta con otra imagen.'); c.fotos.pop(); return; }
+    if(c.trackingCode) await syncTrackingMirror(c);
     closeCam();verDetalle(currentCamCasoId);
   } else {
     // Modo "nuevo caso": guardar en array temporal
@@ -3614,8 +3851,9 @@ async function addPhotoFromFile(event,casoId){
           if(c.fotos.length>=6){ resolve(); return; }
           const comprimida = await comprimirImagen(e.target.result);
           c.fotos.push(comprimida);
-          try{ await dbPut('casos',c); }
-          catch(err){ c.fotos.pop(); }
+          try{ await col('casos').doc(String(c.id)).update({ fotos: firebase.firestore.FieldValue.arrayUnion(comprimida) }); }
+          catch(err){ c.fotos.pop(); alert('❌ No se pudo guardar una de las fotos (puede ser muy grande). Intenta con otra imagen.'); }
+          if(c.trackingCode) await syncTrackingMirror(c);
           resolve();
         };
         reader.readAsDataURL(file);
@@ -3649,7 +3887,16 @@ function delNcFoto(idx){
 async function delFoto(casoId,idx){
   const c=casos.find(x=>x.id===casoId);if(!c||!c.fotos)return;
   if(!confirm('¿Eliminar esta foto?'))return;
-  c.fotos.splice(idx,1);await dbPut('casos',c);verDetalle(casoId);
+  const foto=c.fotos[idx];if(foto===undefined)return;
+  try{
+    await col('casos').doc(String(c.id)).update({ fotos: firebase.firestore.FieldValue.arrayRemove(foto) });
+    c.fotos.splice(idx,1);
+    if(c.trackingCode) await syncTrackingMirror(c);
+    verDetalle(casoId);
+  }catch(e){
+    console.error('Error eliminando foto:', e);
+    alert('⚠️ No se pudo eliminar la foto (revisa tu conexión a internet). Intenta de nuevo.');
+  }
 }
 function verFotoGrande(src){
   document.getElementById('photo-big').src=src;openModal('modal-photo');
@@ -3672,31 +3919,35 @@ async function showReceipt(id){
   const base=c.precioBase!=null?Number(c.precioBase):Number(c.precio);
   const ivuAmt=c.ivu?+(Number(c.precio)-base).toFixed(2):0;
   const metodo=c.tipoPago?fmtMetodo(c.tipoPago):'—';
-  // Asegura que el caso tenga código de seguimiento para poner su QR en el recibo
+  // Asegura que el caso tenga código de seguimiento para poner su QR en el recibo,
+  // y verifica explícitamente que el espejo público haya sincronizado (dbPut ya
+  // lo intentó, pero falla en silencio para no bloquear el guardado del caso).
+  let sincronizado = true;
   if(!c.trackingCode){
     c.trackingCode=genTrackingCode();
     try{ await dbPut('casos',c); }catch(e){ console.error('No se pudo guardar trackingCode',e); }
   }
+  sincronizado = await syncTrackingMirror(c);
   const trackUrl=trackingURL(c.trackingCode);
   document.getElementById('receipt-content').innerHTML=`
     <div class="receipt">
-      ${businessLogo?`<div style="text-align:center;margin-bottom:6px"><img src="${businessLogo}" style="max-height:50px;max-width:160px"></div>`:''}
-      <div class="r-title">${(businessName||'JJ Electronic Repair').toUpperCase()}</div>
-      ${businessTel?`<div class="r-sub">Tel: ${businessTel}</div>`:''}
-      ${businessDir?`<div class="r-sub">${businessDir}</div>`:''}
-      <div class="r-sub">${fecha}</div>
+      ${businessLogo?`<div style="text-align:center;margin-bottom:6px"><img src="${escHtml(businessLogo)}" style="max-height:50px;max-width:160px"></div>`:''}
+      <div class="r-title">${escHtml((businessName||'JJ Electronic Repair').toUpperCase())}</div>
+      ${businessTel?`<div class="r-sub">Tel: ${escHtml(businessTel)}</div>`:''}
+      ${businessDir?`<div class="r-sub">${escHtml(businessDir)}</div>`:''}
+      <div class="r-sub">${escHtml(fecha)}</div>
       <hr class="r-sep">
-      <div class="r-row"><span>Cliente:</span><span><strong>${cl.nombre}</strong></span></div>
-      <div class="r-row"><span>Tel:</span><span>${cl.tel}</span></div>
+      <div class="r-row"><span>Cliente:</span><span><strong>${escHtml(cl.nombre)}</strong></span></div>
+      <div class="r-row"><span>Tel:</span><span>${escHtml(cl.tel)}</span></div>
       <hr class="r-sep">
-      <div class="r-row"><span>Equipo:</span><span>${ico(c.tipo)} ${c.modelo}</span></div>
-      <div class="r-row"><span>Tipo:</span><span>${c.tipo}</span></div>
-      ${c.serial?`<div class="r-row"><span>Serial:</span><span>${c.serial}</span></div>`:''}
-      <div class="r-row"><span>Fecha entrada:</span><span>${fmtD(c.fecha)}${c.horaIngreso?' '+c.horaIngreso:''}</span></div>
+      <div class="r-row"><span>Equipo:</span><span>${ico(c.tipo)} ${escHtml(c.modelo)}</span></div>
+      <div class="r-row"><span>Tipo:</span><span>${escHtml(c.tipo)}</span></div>
+      ${c.serial?`<div class="r-row"><span>Serial:</span><span>${escHtml(c.serial)}</span></div>`:''}
+      <div class="r-row"><span>Fecha entrada:</span><span>${fmtD(c.fecha)}${c.horaIngreso?' '+escHtml(c.horaIngreso):''}</span></div>
       <hr class="r-sep">
-      <div style="font-size:12px;margin-bottom:4px">Problema: ${c.prob}</div>
-      ${(c.piezas||[]).length?`<hr class="r-sep"><div style="font-size:11px;font-weight:700;margin-bottom:4px">PIEZAS/ACCESORIOS USADOS:</div>${c.piezas.map(p=>`<div class="r-row" style="font-size:11px"><span>${p.cantidad}x ${p.nombre}</span><span>$${(Number(p.precio)*Number(p.cantidad)).toFixed(2)}</span></div>`).join('')}`:''}
-      ${(c.notas||[]).length?`<hr class="r-sep"><div style="font-size:11px;font-weight:700;margin-bottom:4px">NOTAS TÉCNICAS:</div>${c.notas.map(n=>`<div style="font-size:11px;margin:2px 0">· ${fmtNotaTexto(n)}</div>`).join('')}`:''}
+      <div style="font-size:12px;margin-bottom:4px">Problema: ${escHtml(c.prob)}</div>
+      ${(c.piezas||[]).length?`<hr class="r-sep"><div style="font-size:11px;font-weight:700;margin-bottom:4px">PIEZAS/ACCESORIOS USADOS:</div>${c.piezas.map(p=>`<div class="r-row" style="font-size:11px"><span>${p.cantidad}x ${escHtml(p.nombre)}</span><span>$${(Number(p.precio)*Number(p.cantidad)).toFixed(2)}</span></div>`).join('')}`:''}
+      ${(c.notas||[]).length?`<hr class="r-sep"><div style="font-size:11px;font-weight:700;margin-bottom:4px">NOTAS TÉCNICAS:</div>${c.notas.map(n=>`<div style="font-size:11px;margin:2px 0">· ${escHtml(fmtNotaTexto(n))}</div>`).join('')}`:''}
       <hr class="r-sep">
       ${c.ivu?`<div class="r-row"><span>Subtotal:</span><span>$${base.toFixed(2)}</span></div>
       <div class="r-row"><span>IVU (11.50%):</span><span>$${ivuAmt.toFixed(2)}</span></div>
@@ -3709,8 +3960,9 @@ async function showReceipt(id){
       <div style="text-align:center;margin-top:8px">
         <div id="receipt-qr" style="display:inline-block;padding:6px;background:#fff;border-radius:6px"></div>
         <div style="font-size:9.5px;margin-top:4px;letter-spacing:.2px">Escanea para ver el estado de tu reparación</div>
+        ${!sincronizado?'<div style="font-size:10px;margin-top:4px;color:#c0392b;font-weight:700">⚠️ No se pudo sincronizar — este QR podría no funcionar todavía</div>':''}
       </div>
-      <div class="r-foot">¡Gracias por su preferencia!<br>${businessName||'JJ Electronic Repair'}</div>
+      <div class="r-foot">¡Gracias por su preferencia!<br>${escHtml(businessName||'JJ Electronic Repair')}</div>
     </div>`;
   openModal('modal-rec');
   document.getElementById('receipt-qr').innerHTML='';
@@ -3789,11 +4041,11 @@ function histCliente(id){
   ].sort((a,b)=>b.fecha.localeCompare(a.fecha));
   go('detalle');
   document.getElementById('detalle-body').innerHTML=`<div class="panel">
-    <div class="pcard"><div class="phead">📋 Historial — ${cl.nombre}</div>
+    <div class="pcard"><div class="phead">📋 Historial — ${escHtml(cl.nombre)}</div>
       <div style="display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid rgba(0,0,0,.08)">
-        <div class="avt">${ini}</div>
-        <div style="flex:1"><div style="font-size:14px;font-weight:600">${cl.nombre}</div>
-        <div style="font-size:12px;opacity:.7">${cl.tel}${cl.email?' · '+cl.email:''}</div></div>
+        <div class="avt">${escHtml(ini)}</div>
+        <div style="flex:1"><div style="font-size:14px;font-weight:600">${escHtml(cl.nombre)}</div>
+        <div style="font-size:12px;opacity:.7">${escHtml(cl.tel)}${cl.email?' · '+escHtml(cl.email):''}</div></div>
         <button class="xb" onclick="emitirCredito('${cl.id}')">🎟️ Emitir crédito</button>
       </div>
       <div class="gasto-resumen">
@@ -3806,7 +4058,7 @@ function histCliente(id){
       </div>
       ${tx.length?(isMobileView()?
         tx.map(t=>`<div class="tx-card${t.tipo==='credito'?' tx-card-credito':''}">
-          <div class="tx-card-top"><span>${t.label}</span><strong>${t.tipo==='credito'?'+':''}$${t.monto.toFixed(2)}</strong></div>
+          <div class="tx-card-top"><span>${escHtml(t.label)}</span><strong>${t.tipo==='credito'?'+':''}$${t.monto.toFixed(2)}</strong></div>
           <div class="tx-card-sub">${t.sub||''}</div>
           <div class="tx-card-bottom"><span>📅 ${fmtD(t.fecha)}</span>${t.estado?t.estado:''} ${t.pago}
             ${t.tipo==='rep'?`<button class="xb" style="margin-left:auto" onclick="verDetalle('${t.ref.id}')">👁 Ver</button>`:t.tipo==='venta'?`<button class="xb" style="margin-left:auto" onclick="showVentaReceipt('${t.ref.id}')">🧾 Ver</button>`:`<button class="xb" style="margin-left:auto" onclick="showCreditoReceipt('${t.ref.id}')">🧾 Ver</button>`}
@@ -3814,7 +4066,7 @@ function histCliente(id){
         </div>`).join('')
         :
         `<table class="tbl"><thead><tr><th style="width:80px">Fecha</th><th style="width:60px">Tipo</th><th>Detalle</th><th style="width:90px">Estado/Pago</th><th style="width:70px">Monto</th><th style="width:60px">Acc.</th></tr></thead><tbody>`+
-        tx.map(t=>`<tr${t.tipo==='credito'?' style="background:rgba(184,134,11,.06)"':''}><td style="font-size:11px;opacity:.7">${fmtD(t.fecha)}</td><td style="font-size:12px">${t.tipo==='rep'?'🔧':t.tipo==='venta'?'🛒':'🎟️'}</td><td style="font-size:12px">${t.label}<br><span style="font-size:11px;opacity:.6">${t.sub||''}</span></td><td>${t.estado?t.estado:''} ${t.pago}</td><td style="font-size:13px;font-weight:600">${t.tipo==='credito'?'+':''}$${t.monto.toFixed(2)}</td><td>${t.tipo==='rep'?`<button class="xb" onclick="verDetalle('${t.ref.id}')">👁</button>`:t.tipo==='venta'?`<button class="xb" onclick="showVentaReceipt('${t.ref.id}')">🧾</button>`:`<button class="xb" onclick="showCreditoReceipt('${t.ref.id}')">🧾</button>`}</td></tr>`).join('')+
+        tx.map(t=>`<tr${t.tipo==='credito'?' style="background:rgba(184,134,11,.06)"':''}><td style="font-size:11px;opacity:.7">${fmtD(t.fecha)}</td><td style="font-size:12px">${t.tipo==='rep'?'🔧':t.tipo==='venta'?'🛒':'🎟️'}</td><td style="font-size:12px">${escHtml(t.label)}<br><span style="font-size:11px;opacity:.6">${escHtml(t.sub||'')}</span></td><td>${t.estado?t.estado:''} ${t.pago}</td><td style="font-size:13px;font-weight:600">${t.tipo==='credito'?'+':''}$${t.monto.toFixed(2)}</td><td>${t.tipo==='rep'?`<button class="xb" onclick="verDetalle('${t.ref.id}')">👁</button>`:t.tipo==='venta'?`<button class="xb" onclick="showVentaReceipt('${t.ref.id}')">🧾</button>`:`<button class="xb" onclick="showCreditoReceipt('${t.ref.id}')">🧾</button>`}</td></tr>`).join('')+
         '</tbody></table>')
       :'<div class="empty"><span class="ei">📋</span>Sin transacciones</div>'}
     </div></div>`;
@@ -3941,22 +4193,22 @@ function renderReporte(){
     casos.sort((a,b)=>b.fecha.localeCompare(a.fecha)).map((c,i)=>{
       const base=c.precioBase!=null?Number(c.precioBase):Number(c.precio);
       const ivu=c.ivu?+(Number(c.precio)-base).toFixed(2):0;
-      return`<tr><td style="font-size:11px;opacity:.5">${i+1}</td><td><span>${ico(c.tipo)}</span> <strong style="font-size:12px">${c.modelo}</strong></td><td style="font-size:12px">${cn(c.cid)}</td><td style="font-size:11px;opacity:.7">${c.prob}</td><td style="font-size:11px;opacity:.7">${fmtD(c.fecha)}</td><td>${bEst(c.estado)}</td><td>${bPago(c.pago)}</td><td style="font-size:11px">${c.tipoPago?fmtMetodo(c.tipoPago):'—'}</td><td style="font-size:12px;color:var(--blue-600)">${c.ivu?'$'+ivu.toFixed(2):'—'}</td><td style="font-size:13px;font-weight:600">$${Number(c.precio).toFixed(2)}</td></tr>`;
+      return`<tr><td style="font-size:11px;opacity:.5">${i+1}</td><td><span>${ico(c.tipo)}</span> <strong style="font-size:12px">${escHtml(c.modelo)}</strong></td><td style="font-size:12px">${escHtml(cn(c.cid))}</td><td style="font-size:11px;opacity:.7">${escHtml(c.prob)}</td><td style="font-size:11px;opacity:.7">${fmtD(c.fecha)}</td><td>${bEst(c.estado)}</td><td>${bPago(c.pago)}</td><td style="font-size:11px">${c.tipoPago?fmtMetodo(c.tipoPago):'—'}</td><td style="font-size:12px;color:var(--blue-600)">${c.ivu?'$'+ivu.toFixed(2):'—'}</td><td style="font-size:13px;font-weight:600">$${Number(c.precio).toFixed(2)}</td></tr>`;
     }).join('')+
     '</tbody></table>':'<div class="empty"><span class="ei">📊</span>Sin datos</div>'}
   </div>
   <div class="pcard" style="margin-top:14px"><div class="phead">🛍️ Todas las ventas</div>
     ${ventas.length?`<table class="tbl"><thead><tr><th style="width:28px">#</th><th style="width:130px">Fecha</th><th style="width:130px">Cliente</th><th>Productos</th><th style="width:80px">Unid.</th><th style="width:90px">Método</th><th style="width:70px">IVU</th><th style="width:80px">Total</th></tr></thead><tbody>`+
     ventas.slice().sort((a,b)=>new Date(b.fecha)-new Date(a.fecha)).map((v,i)=>{
-      const itemsStr=v.items.map(it=>`${it.cantidad}x ${it.nombre}`).join(', ');
-      return`<tr><td style="font-size:11px;opacity:.5">${i+1}</td><td style="font-size:11px;opacity:.7">${new Date(v.fecha).toLocaleString('es-PR')}</td><td style="font-size:12px">${v.cliente}</td><td style="font-size:11px;opacity:.7">${itemsStr}</td><td style="font-size:12px;text-align:center">${v.items.reduce((s,it)=>s+Number(it.cantidad),0)}</td><td style="font-size:11px">${fmtPago(v)}</td><td style="font-size:12px;color:var(--blue-600)">${v.ivu?'$'+Number(v.ivuAmt).toFixed(2):'—'}</td><td style="font-size:13px;font-weight:600">$${Number(v.total).toFixed(2)}</td></tr>`;
+      const itemsStr=v.items.map(it=>`${it.cantidad}x ${escHtml(it.nombre)}`).join(', ');
+      return`<tr><td style="font-size:11px;opacity:.5">${i+1}</td><td style="font-size:11px;opacity:.7">${new Date(v.fecha).toLocaleString('es-PR')}</td><td style="font-size:12px">${escHtml(v.cliente)}</td><td style="font-size:11px;opacity:.7">${itemsStr}</td><td style="font-size:12px;text-align:center">${v.items.reduce((s,it)=>s+Number(it.cantidad),0)}</td><td style="font-size:11px">${fmtPago(v)}</td><td style="font-size:12px;color:var(--blue-600)">${v.ivu?'$'+Number(v.ivuAmt).toFixed(2):'—'}</td><td style="font-size:13px;font-weight:600">$${Number(v.total).toFixed(2)}</td></tr>`;
     }).join('')+
     '</tbody></table>':'<div class="empty"><span class="ei">🛍️</span>Sin ventas registradas</div>'}
   </div>
   <div class="pcard" style="margin-top:14px"><div class="phead">✏️ Items personalizados vendidos (${unidadesPersonalizadas} unid. · $${totalItemsPersonalizados.toFixed(2)})</div>
     ${itemsPersonalizados.length?`<table class="tbl"><thead><tr><th style="width:28px">#</th><th style="width:130px">Fecha</th><th style="width:130px">Cliente</th><th>Item</th><th style="width:70px">Cant.</th><th style="width:80px">Precio</th><th style="width:80px">Subtotal</th></tr></thead><tbody>`+
     itemsPersonalizados.slice().sort((a,b)=>new Date(b.fecha)-new Date(a.fecha)).map((it,i)=>{
-      return`<tr><td style="font-size:11px;opacity:.5">${i+1}</td><td style="font-size:11px;opacity:.7">${new Date(it.fecha).toLocaleString('es-PR')}</td><td style="font-size:12px">${it.cliente}</td><td style="font-size:13px;font-weight:500">${it.nombre}</td><td style="font-size:12px;text-align:center">${it.cantidad}</td><td style="font-size:12px">$${Number(it.precio).toFixed(2)}</td><td style="font-size:13px;font-weight:600">$${(Number(it.precio)*Number(it.cantidad)).toFixed(2)}</td></tr>`;
+      return`<tr><td style="font-size:11px;opacity:.5">${i+1}</td><td style="font-size:11px;opacity:.7">${new Date(it.fecha).toLocaleString('es-PR')}</td><td style="font-size:12px">${escHtml(it.cliente)}</td><td style="font-size:13px;font-weight:500">${escHtml(it.nombre)}</td><td style="font-size:12px;text-align:center">${it.cantidad}</td><td style="font-size:12px">$${Number(it.precio).toFixed(2)}</td><td style="font-size:13px;font-weight:600">$${(Number(it.precio)*Number(it.cantidad)).toFixed(2)}</td></tr>`;
     }).join('')+
     '</tbody></table>':'<div class="empty"><span class="ei">✏️</span>Aún no se han vendido items personalizados</div>'}
   </div>`;
@@ -4379,8 +4631,8 @@ function exportPDF(){
       return `<tr>
         <td style="color:#8a9bb0;font-weight:600">${i+1}</td>
         <td>${fmtD(c.fecha)}</td>
-        <td style="font-weight:600">${cn(c.cid)}</td>
-        <td>${ico(c.tipo)} ${c.modelo||''}</td>
+        <td style="font-weight:600">${escHtml(cn(c.cid))}</td>
+        <td>${ico(c.tipo)} ${escHtml(c.modelo||'')}</td>
         <td>${estadoPill(c.estado)}</td>
         <td>${pagoPill(c.pago)}</td>
         <td style="color:#667">${c.tipoPago?fmtMetodo(c.tipoPago):'—'}</td>
@@ -4390,7 +4642,7 @@ function exportPDF(){
     }).join('');
 
     const html=`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
-    <title>Reporte ${mesNombre} ${ano} — ${businessName||'JJ Electronic Repair'}</title>
+    <title>Reporte ${mesNombre} ${ano} — ${escHtml(businessName||'JJ Electronic Repair')}</title>
     <style>
       *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
       body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#EFEBE2;color:#201d1a;padding:36px}
@@ -4430,7 +4682,7 @@ function exportPDF(){
       <div class="pdf-header">
         ${businessLogo?`<img src="${businessLogo}">`:''}
         <div>
-          <h1>${(businessName||'JJ Electronic Repair').toUpperCase()}</h1>
+          <h1>${escHtml((businessName||'JJ Electronic Repair').toUpperCase())}</h1>
           <p>${businessTel?'📞 '+businessTel+'  ':''}${businessDir?'📍 '+businessDir:''}</p>
         </div>
         <div class="badge-mes">
@@ -4452,7 +4704,7 @@ function exportPDF(){
           <tbody>${filas}</tbody>
           <tfoot><tr><td colspan="8" style="text-align:right">TOTAL FACTURADO</td><td style="text-align:right">$${totalFacturado.toFixed(2)}</td></tr></tfoot>
         </table>
-        <div class="pdf-footer">${businessName||'JJ Electronic Repair'} © ${ano} · Reporte confidencial de uso interno · Generado el ${new Date().toLocaleDateString('es-PR')}</div>
+        <div class="pdf-footer">${escHtml(businessName||'JJ Electronic Repair')} © ${ano} · Reporte confidencial de uso interno · Generado el ${new Date().toLocaleDateString('es-PR')}</div>
       </div>
     </div>
       <script>window.onload=()=>{window.print()}<\/script>
@@ -4573,6 +4825,14 @@ async function abrirQR(casoId){
     c.trackingCode=genTrackingCode();
     try{ await dbPut('casos',c); }
     catch(e){ alert('⚠️ No se pudo guardar el código de seguimiento: '+e.message); return; }
+  }
+  // Verifica explícitamente que el espejo público (lo que lee track.html)
+  // haya quedado sincronizado. dbPut ya lo intentó, pero falla en silencio
+  // para no bloquear el guardado del caso — aquí sí queremos saberlo,
+  // porque este QR se lo vas a entregar a un cliente ahora mismo.
+  const sincronizado = await syncTrackingMirror(c);
+  if(!sincronizado){
+    alert('⚠️ El código se generó, pero no se pudo sincronizar con el servidor todavía.\n\nEste QR probablemente NO funcionará si el cliente lo escanea ahora. Revisa tu conexión a internet y vuelve a abrir el QR de este caso antes de entregarlo.');
   }
   const url=trackingURL(c.trackingCode);
   document.getElementById('qr-code-txt').textContent=c.trackingCode;

@@ -217,6 +217,14 @@ function fmtFecha(f){
   const meses=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
   return `${parseInt(d)} de ${meses[parseInt(m)-1]}, ${y}`;
 }
+// Convierte texto en HTML seguro para insertar con innerHTML. Necesario
+// porque las notas las escribe el técnico como texto libre — sin esto,
+// una nota que por casualidad contenga < o > (o alguien con mala intención)
+// podría ejecutar código en el navegador de CUALQUIER cliente que abra su
+// enlace de seguimiento, ya que esta página es pública y sin login.
+function escHtml(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 
 let CASO=null;
 
@@ -285,15 +293,15 @@ function render(c){
     document.getElementById('card-notas').style.display='block';
     document.getElementById('c-notas').innerHTML = c.notas.map(n=>{
       const texto = typeof n==='string' ? n : n.texto;
-      const meta = typeof n==='object' && n.fecha ? `<div class="dt">${n.fecha} ${n.hora||''}</div>` : '';
-      return `<div class="note">${texto}${meta}</div>`;
+      const meta = typeof n==='object' && n.fecha ? `<div class="dt">${escHtml(n.fecha)} ${escHtml(n.hora||'')}</div>` : '';
+      return `<div class="note">${escHtml(texto)}${meta}</div>`;
     }).join('');
   }
 
   if(c.fotos && c.fotos.length){
     document.getElementById('card-fotos').style.display='block';
     document.getElementById('c-fotos').innerHTML = c.fotos.map(f=>
-      `<img src="${f}" onclick="verFoto('${f.replace(/'/g,"\\'")}')" loading="lazy">`
+      `<img src="${escHtml(f)}" onclick="verFoto('${f.replace(/'/g,"\\'").replace(/"/g,'&quot;')}')" loading="lazy">`
     ).join('');
   }
 
