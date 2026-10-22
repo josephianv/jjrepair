@@ -109,6 +109,15 @@ body.dark .topbar{background:var(--ink-900)}
 .brand-name{color:#fff;font-size:14px;font-weight:600;letter-spacing:.2px}
 .brand-sub{color:#85B7EB;font-size:11px;margin-left:4px}
 .topbar-right{display:flex;align-items:center;gap:14px}
+/* Indicador de conexión/sincronización (siempre visible al trabajar) */
+.sync-pill{font-size:11px;font-weight:600;padding:3px 9px;border-radius:12px;white-space:nowrap;border:1px solid transparent}
+.sync-pill.ok{background:rgba(43,213,118,.15);color:#6ee7a8;border-color:rgba(43,213,118,.3)}
+.sync-pill.off{background:rgba(255,106,26,.18);color:#ffb185;border-color:rgba(255,106,26,.4)}
+.sync-pill.sync{background:rgba(244,196,48,.16);color:#f4d77a;border-color:rgba(244,196,48,.35)}
+.sync-pill.sync::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;animation:led-pulse 1.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.sync-pill.sync::before{animation:none}}
+.sync-toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:var(--ink-900);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;z-index:99998;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.sync-toast.on{opacity:1}
 .topbar-right span{color:#85B7EB;font-size:12px;display:flex;align-items:center;gap:5px}
 .badge-r{background:#E24B4A;color:#fff;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:600}
 .badge-a{background:#EF9F27;color:#412402;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:600}
@@ -777,6 +786,7 @@ service cloud.firestore {
       <span class="brand-sub" data-i18n="panel_gestion">Panel de gestión</span>
     </div>
     <div class="topbar-right">
+      <span id="sync-pill" class="sync-pill ok" title="Estado de conexión y sincronización">🟢</span>
       <span>⚙️ <span data-i18n="activos">Activos</span> <span class="badge-a" id="b-act">0</span></span>
       <span>📦 <span data-i18n="listos">Listos</span> <span class="badge-r" id="b-list">0</span></span>
       <span>📦 <span data-i18n="bajo_stock">Bajo stock</span> <span class="badge-a" id="b-inv">0</span></span>
@@ -1915,9 +1925,18 @@ function initFirebase(){
     document.getElementById('setup-screen').classList.add('hide');
 
     // Estado de conexión en vivo
-    window.addEventListener('online', ()=>updateConnStatus('🟢 En línea — sincronizado', true));
-    window.addEventListener('offline', ()=>updateConnStatus('🟠 Sin conexión — guardando localmente', false));
+    window.addEventListener('online', ()=>{
+      updateConnStatus('🟢 En línea — sincronizado', true);
+      actualizarIndicadorSync();
+      toastSync('🟢 Conexión restablecida — sincronizando…');
+    });
+    window.addEventListener('offline', ()=>{
+      updateConnStatus('🟠 Sin conexión — guardando localmente', false);
+      actualizarIndicadorSync();
+      toastSync('🟠 Sin conexión — puedes seguir trabajando, se sincroniza solo al volver el internet');
+    });
     updateConnStatus(navigator.onLine ? '🟢 En línea — sincronizado' : '🟠 Sin conexión — guardando localmente', navigator.onLine);
+    actualizarIndicadorSync();
 
     // Mantiene la sesión iniciada entre recargas/visitas (hasta que alguien
     // presione "Cerrar sesión"). Si ya hay una sesión válida, entra directo
@@ -1932,6 +1951,7 @@ function initFirebase(){
           negocioPin = await pedirPinNegocio();
           try{ await loadData(); }catch(e){ console.error('loadData error:', e); }
           updateAll();initPdfSelectors();hideSplash();
+          revisarPendientesPrevios();
         } else {
           userRole = null;
           negocioPin = null;
@@ -1962,6 +1982,87 @@ function initFirebase(){
 // llama dbGet/dbPut/dbGetAll/dbDelete/dbClear con los mismos nombres.
 function col(storeName){ return fsDB.collection('jjrepair_' + storeName); }
 
+// ══ SINCRONIZACIÓN SIN CONEXIÓN ═══════════════════════════════════
+// Con la persistencia offline de Firestore, un cambio hecho sin internet
+// se guarda en el dispositivo y se sube SOLO al volver la conexión. Pero
+// la promesa de la escritura no se resuelve hasta hablar con el servidor,
+// así que un "await" normal dejaba la app congelada (y era fácil tocar
+// "Registrar" dos veces y duplicar). escrituraTolerante() espera un
+// momento la confirmación y, si no llega, deja seguir trabajando: el
+// cambio queda en cola y se cuenta como "pendiente" hasta que suba.
+let pendientesSync = 0;
+let _toastTimer = null;
+function toastSync(msg){
+  let el = document.getElementById('sync-toast');
+  if(!el){ el = document.createElement('div'); el.id='sync-toast'; el.className='sync-toast'; document.body.appendChild(el); }
+  el.textContent = msg; el.classList.add('on');
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(()=>el.classList.remove('on'), 3200);
+}
+function actualizarIndicadorSync(){
+  const pill = document.getElementById('sync-pill'); if(!pill) return;
+  const online = navigator.onLine;
+  if(!online){
+    pill.className='sync-pill off';
+    pill.textContent = pendientesSync ? `🟠 Sin conexión · ${pendientesSync} pendiente${pendientesSync>1?'s':''}` : '🟠 Sin conexión';
+    pill.title = 'Sin internet: puedes seguir trabajando, los cambios se subirán solos al volver la conexión.';
+  } else if(pendientesSync>0){
+    pill.className='sync-pill sync';
+    pill.textContent = `Sincronizando ${pendientesSync}…`;
+    pill.title = 'Subiendo cambios guardados sin conexión.';
+  } else {
+    pill.className='sync-pill ok';
+    pill.textContent = '🟢';
+    pill.title = 'En línea — todo sincronizado.';
+  }
+}
+function marcarPendienteSync(){
+  pendientesSync++; actualizarIndicadorSync();
+  const terminar = ()=>{
+    pendientesSync = Math.max(0, pendientesSync-1);
+    actualizarIndicadorSync();
+    if(pendientesSync===0 && navigator.onLine) toastSync('✅ Cambios sincronizados');
+  };
+  try{ fsDB.waitForPendingWrites().then(terminar).catch(terminar); }
+  catch(e){ terminar(); }
+}
+// Al abrir la app puede haber cambios que quedaron en cola de una sesión anterior.
+function revisarPendientesPrevios(){
+  if(!fsDB) return;
+  let listo=false;
+  fsDB.waitForPendingWrites().then(()=>{ listo=true; }).catch(()=>{ listo=true; });
+  setTimeout(()=>{ if(!listo) marcarPendienteSync(); }, 1500);
+}
+let _alertaRechazoActiva = false;
+function notificarRechazoTardio(e){
+  console.error('Un cambio en cola fue rechazado por el servidor:', e);
+  if(_alertaRechazoActiva) return;
+  _alertaRechazoActiva = true;
+  setTimeout(()=>{ _alertaRechazoActiva=false; }, 4000);
+  alert('⚠️ Un cambio hecho sin conexión NO pudo sincronizarse con el servidor.\n\n'+explicarErrorGuardado(e)+'\n\nRecarga la app para ver el estado real de tus datos y vuelve a hacer ese cambio.');
+}
+// Devuelve 'ok' (confirmado por el servidor), 'pendiente' (guardado local,
+// en cola) o lanza el error si el servidor lo rechazó de inmediato.
+function escrituraTolerante(promesa, ms){
+  return new Promise((resolve,reject)=>{
+    let terminado=false;
+    const espera = navigator.onLine ? (ms||4000) : 300;
+    const t = setTimeout(()=>{
+      if(terminado) return;
+      terminado=true;
+      marcarPendienteSync();
+      resolve('pendiente');
+    }, espera);
+    promesa.then(()=>{
+      if(terminado) return;
+      terminado=true; clearTimeout(t); resolve('ok');
+    }).catch(e=>{
+      if(terminado){ notificarRechazoTardio(e); return; }
+      terminado=true; clearTimeout(t); reject(e);
+    });
+  });
+}
+
 async function dbGet(storeName, key){
   const snap = await col(storeName).doc(String(key)).get();
   if(!snap.exists) return undefined;
@@ -1974,7 +2075,7 @@ async function dbGetAll(storeName){
 async function dbPut(storeName, obj){
   // Firestore necesita un id de documento — usamos 'id' o 'key' del objeto
   const docId = String(obj.id !== undefined ? obj.id : obj.key);
-  await col(storeName).doc(docId).set(obj);
+  await escrituraTolerante(col(storeName).doc(docId).set(obj));
   if(storeName==='casos' && obj.trackingCode){
     await syncTrackingMirror(obj);
   }
@@ -1984,11 +2085,11 @@ async function dbDelete(storeName, key){
   if(storeName==='casos'){
     const c = casos.find(x=>String(x.id)===String(key));
     if(c && c.trackingCode){
-      try{ await fsDB.collection('jjrepair_tracking').doc(c.trackingCode).delete(); }
+      try{ await escrituraTolerante(fsDB.collection('jjrepair_tracking').doc(c.trackingCode).delete()); }
       catch(e){ console.error('No se pudo borrar el espejo público de seguimiento', e); }
     }
   }
-  await col(storeName).doc(String(key)).delete();
+  await escrituraTolerante(col(storeName).doc(String(key)).delete());
 }
 // Copia SOLO los campos que un cliente puede ver públicamente hacia
 // jjrepair_tracking/{trackingCode}. Nunca copia teléfono ni ningún otro
@@ -2015,8 +2116,8 @@ async function syncTrackingMirror(c){
       businessName: businessName || 'JJ Electronic Repair',
       updatedAt: Date.now()
     };
-    await fsDB.collection('jjrepair_tracking').doc(c.trackingCode).set(mirror);
-    return true;
+    const r = await escrituraTolerante(fsDB.collection('jjrepair_tracking').doc(c.trackingCode).set(mirror));
+    return r==='ok' ? true : 'pendiente';
   }catch(e){
     console.error('No se pudo sincronizar el espejo público de seguimiento', e);
     return false;
@@ -2070,6 +2171,26 @@ function openDB(){
 // ── State ──────────────────────────────────────────────────────
 let clients=[],casos=[],inventario=[],ventas=[],creditos=[],carrito=[],currentVentaId=null,editandoVentaId=null,darkMode=false,currentCamCasoId=null,currentPrecioCasoId=null,camStream=null,capturedPhoto=null,businessLogo=null,modelos=[],ncFotos=[],businessName='JJ Electronic Repair',businessTel='',businessDir='';
 function uid(){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+// Traduce un error de Firestore/Firebase a una explicación concreta en
+// español, en vez de un genérico "revisa tu conexión" que puede estar
+// equivocado. Esto es clave para diagnosticar fallos intermitentes: el
+// código (e.code) dice la causa REAL — permisos, cuota, conexión, etc.
+function explicarErrorGuardado(e){
+  const code = e && e.code || '';
+  const mapa = {
+    'permission-denied': 'Firestore rechazó el guardado por PERMISOS (revisa las reglas de seguridad publicadas en Firebase Console, o que tu sesión siga iniciada correctamente).',
+    'unauthenticated': 'Tu sesión expiró o no está autenticada. Cierra sesión y vuelve a entrar.',
+    'unavailable': 'No se pudo contactar al servidor de Firestore (problema de red real, aunque el equipo tenga internet — puede ser el WiFi del negocio bloqueando el dominio de Firebase).',
+    'deadline-exceeded': 'El guardado tardó demasiado y se agotó el tiempo de espera (conexión lenta o inestable).',
+    'resource-exhausted': 'Se alcanzó un límite de uso de Firebase (cuota). Revisa el plan de Firebase.',
+    'cancelled': 'La operación se canceló (se cerró la app o se perdió conexión a mitad de guardar).',
+    'not-found': 'El documento al que se intentaba escribir no existe.',
+    'already-exists': 'Ya existe un registro con ese identificador.',
+    'failed-precondition': 'El guardado no cumplió una condición requerida por las reglas de Firestore.'
+  };
+  const explicacion = mapa[code] || (e&&e.message) || 'Error desconocido.';
+  return `[${code||'sin código'}] ${explicacion}`;
+}
 // Convierte texto en HTML seguro para insertar con innerHTML. Nombres de
 // cliente, modelos, problemas y notas son texto libre escrito por el
 // personal — sin esto, cualquiera de esos campos podría romper el HTML
@@ -3293,15 +3414,23 @@ async function guardarCliente(){
   const existingId=document.getElementById('cl-id').value;
   const email=document.getElementById('cl-mail').value.trim();
   const direccion=document.getElementById('cl-dir').value.trim();
-  if(existingId){
-    // Edit mode
-    const c=clients.find(x=>x.id===existingId);if(!c)return;
-    c.nombre=nombre;c.tel=tel;c.email=email;c.direccion=direccion;
-    await dbPut('clientes',c);
-  } else {
-    // Create mode
-    const c={id:uid(),nombre,tel,email,direccion};
-    await dbPut('clientes',c);clients.push(c);
+  try{
+    if(existingId){
+      // Edit mode
+      const c=clients.find(x=>x.id===existingId);if(!c)return;
+      const anterior={...c};
+      c.nombre=nombre;c.tel=tel;c.email=email;c.direccion=direccion;
+      try{ await dbPut('clientes',c); }
+      catch(e){ Object.assign(c,anterior); throw e; }
+    } else {
+      // Create mode
+      const c={id:uid(),nombre,tel,email,direccion};
+      await dbPut('clientes',c);clients.push(c);
+    }
+  }catch(e){
+    console.error('Error guardando cliente:', e);
+    alert('❌ No se pudo guardar el cliente.\n\n'+explicarErrorGuardado(e)+'\n\nNO se guardó — el formulario sigue con tus datos, intenta de nuevo.');
+    return;
   }
   ['cl-id','cl-nom','cl-tel','cl-mail','cl-dir'].forEach(id=>document.getElementById(id).value='');
   closeModal('modal-cli');renderClientes();fillSel();updateBadges();
@@ -3323,7 +3452,7 @@ async function guardarCaso(){
     await dbPut('casos',c);
   }catch(e){
     console.error('Error guardando caso nuevo:', e);
-    alert('❌ No se pudo guardar el caso (revisa tu conexión a internet). NO se creó — el formulario sigue con tus datos, intenta de nuevo.');
+    alert('❌ No se pudo guardar el caso.\n\n'+explicarErrorGuardado(e)+'\n\nNO se creó — el formulario sigue con tus datos, intenta de nuevo.');
     return;
   }
   casos.push(c);
@@ -3490,9 +3619,9 @@ async function addNota(cid){
     // casi al mismo tiempo desde otro dispositivo, ninguna de las dos se pierde
     // (a diferencia de dbPut, que sobreescribe todo el documento y podría
     // borrar en silencio la nota que el otro acababa de guardar).
-    await col('casos').doc(String(c.id)).update({
+    await escrituraTolerante(col('casos').doc(String(c.id)).update({
       notas: firebase.firestore.FieldValue.arrayUnion(nota)
-    });
+    }));
     if(!c.notas)c.notas=[];
     c.notas.push(nota); // reflejar localmente solo DESPUÉS de confirmar el guardado
     inp.value='';
@@ -3507,7 +3636,7 @@ async function addNota(cid){
     }
   }catch(e){
     console.error('Error guardando nota:', e);
-    alert('⚠️ No se pudo guardar la nota (revisa tu conexión a internet). El texto sigue en el cuadro — intenta de nuevo.');
+    alert('⚠️ No se pudo guardar la nota.\n\n'+explicarErrorGuardado(e)+'\n\nEl texto sigue en el cuadro — intenta de nuevo.');
     // No se borra inp.value ni se toca c.notas: el usuario puede reintentar
     // sin haber perdido lo que escribió.
   }finally{
@@ -3520,16 +3649,16 @@ async function delNota(cid,idx){
   try{
     // Igual que al agregar: se elimina de forma atómica por valor exacto,
     // sin reescribir el caso completo ni arriesgar pisar notas de otra persona.
-    await col('casos').doc(String(c.id)).update({
+    await escrituraTolerante(col('casos').doc(String(c.id)).update({
       notas: firebase.firestore.FieldValue.arrayRemove(nota)
-    });
+    }));
     c.notas.splice(idx,1);
     const list=document.getElementById('note-list-'+cid);
     if(list) list.innerHTML=c.notas.length?c.notas.map((n,i)=>fmtNotaTag(n,i,cid)).join(''):'<span style="font-size:12px;opacity:.5">Sin notas</span>';
     if(c.trackingCode) await syncTrackingMirror(c);
   }catch(e){
     console.error('Error eliminando nota:', e);
-    alert('⚠️ No se pudo eliminar la nota (revisa tu conexión a internet). Intenta de nuevo.');
+    alert('⚠️ No se pudo eliminar la nota.\n\n'+explicarErrorGuardado(e));
   }
 }
 async function cambEst(id,est){
@@ -3542,7 +3671,7 @@ async function cambEst(id,est){
   }catch(e){
     console.error('Error cambiando estado del caso:', e);
     c.estado=estadoAnterior; // revertir: no fingir que se guardó si no se guardó
-    alert('⚠️ No se pudo guardar el cambio de estado (revisa tu conexión a internet). Intenta de nuevo.');
+    alert('⚠️ No se pudo guardar el cambio de estado.\n\n'+explicarErrorGuardado(e));
     verDetalle(id);
     return;
   }
@@ -3595,6 +3724,10 @@ async function addPieza(cid){
     if(!confirm(`⚠️ Solo quedan ${item.stock} en stock de "${item.nombre}". ¿Usar igual ${cantidad} (el stock quedará en negativo)?`))return;
   }
 
+  if(!navigator.onLine){
+    alert('📡 Sin conexión: agregar una pieza descuenta inventario y recalcula el precio de forma segura, y eso necesita internet. Hazlo cuando vuelva la conexión (el resto de la app sigue funcionando y se sincroniza sola).');
+    return;
+  }
   const itemRef=col('inventario').doc(String(item.id));
   const casoRef=col('casos').doc(String(c.id));
   const piezaNueva={id:item.id,nombre:item.nombre,sku:item.sku||'',cantidad,precio:item.precio};
@@ -3623,7 +3756,7 @@ async function addPieza(cid){
     });
   }catch(e){
     console.error('Error agregando pieza:',e);
-    alert('⚠️ No se pudo agregar la pieza: '+e.message+'\n\nNo se guardó ningún cambio, intenta de nuevo.');
+    alert('⚠️ No se pudo agregar la pieza.\n\n'+explicarErrorGuardado(e));
     return;
   }
 
@@ -3640,6 +3773,10 @@ async function delPieza(cid,idx){
   const c=casos.find(x=>x.id===cid);if(!c||!c.piezas)return;
   const p=c.piezas[idx];if(!p)return;
   if(!confirm(`¿Quitar "${p.nombre}" de este caso? El stock se devolverá al inventario.`))return;
+  if(!navigator.onLine){
+    alert('📡 Sin conexión: quitar una pieza devuelve stock y recalcula el precio de forma segura, y eso necesita internet. Hazlo cuando vuelva la conexión.');
+    return;
+  }
 
   const casoRef=col('casos').doc(String(c.id));
   const itemRef=p.id?col('inventario').doc(String(p.id)):null;
@@ -3670,7 +3807,7 @@ async function delPieza(cid,idx){
     });
   }catch(e){
     console.error('Error quitando pieza:',e);
-    alert('⚠️ No se pudo quitar la pieza: '+e.message+'\n\nNo se guardó ningún cambio, intenta de nuevo.');
+    alert('⚠️ No se pudo quitar la pieza.\n\n'+explicarErrorGuardado(e));
     return;
   }
 
@@ -3688,14 +3825,14 @@ async function cambPago(id,pago){
   const c=casos.find(x=>x.id===id);if(!c)return;
   const anterior=c.pago; c.pago=pago;
   try{ await dbPut('casos',c); }
-  catch(e){ console.error('Error cambiando estado de pago:',e); c.pago=anterior; alert('⚠️ No se pudo guardar (revisa tu conexión). Intenta de nuevo.'); }
+  catch(e){ console.error('Error cambiando estado de pago:',e); c.pago=anterior; alert('⚠️ No se pudo guardar.\n\n'+explicarErrorGuardado(e)); }
   verDetalle(id);
 }
 async function cambTipoPago(id,tipo){
   const c=casos.find(x=>x.id===id);if(!c)return;
   const anterior=c.tipoPago; c.tipoPago=tipo;
   try{ await dbPut('casos',c); }
-  catch(e){ console.error('Error cambiando método de pago:',e); c.tipoPago=anterior; alert('⚠️ No se pudo guardar (revisa tu conexión). Intenta de nuevo.'); }
+  catch(e){ console.error('Error cambiando método de pago:',e); c.tipoPago=anterior; alert('⚠️ No se pudo guardar.\n\n'+explicarErrorGuardado(e)); }
   verDetalle(id);
 }
 
@@ -3745,7 +3882,7 @@ async function guardarPrecio(){
   }catch(e){
     console.error('Error guardando precio:',e);
     Object.assign(c,anteriores);
-    alert('⚠️ No se pudo guardar el precio (revisa tu conexión a internet). Intenta de nuevo.');
+    alert('⚠️ No se pudo guardar el precio.\n\n'+explicarErrorGuardado(e));
     return;
   }
   closeModal('modal-precio');
@@ -3827,9 +3964,9 @@ async function savePhoto(){
       // arrayUnion: agrega SOLO esta foto sin reescribir el caso completo,
       // así dos fotos agregadas casi al mismo tiempo desde dispositivos
       // distintos no se pisan entre sí.
-      await col('casos').doc(String(c.id)).update({ fotos: firebase.firestore.FieldValue.arrayUnion(comprimida) });
+      await escrituraTolerante(col('casos').doc(String(c.id)).update({ fotos: firebase.firestore.FieldValue.arrayUnion(comprimida) }));
     }
-    catch(e){ alert('❌ No se pudo guardar la foto (puede ser muy grande). Intenta con otra imagen.'); c.fotos.pop(); return; }
+    catch(e){ alert('❌ No se pudo guardar la foto.\n\n'+explicarErrorGuardado(e)+'\n\n(también puede ser que la imagen sea muy grande — intenta con otra).'); c.fotos.pop(); return; }
     if(c.trackingCode) await syncTrackingMirror(c);
     closeCam();verDetalle(currentCamCasoId);
   } else {
@@ -3851,8 +3988,8 @@ async function addPhotoFromFile(event,casoId){
           if(c.fotos.length>=6){ resolve(); return; }
           const comprimida = await comprimirImagen(e.target.result);
           c.fotos.push(comprimida);
-          try{ await col('casos').doc(String(c.id)).update({ fotos: firebase.firestore.FieldValue.arrayUnion(comprimida) }); }
-          catch(err){ c.fotos.pop(); alert('❌ No se pudo guardar una de las fotos (puede ser muy grande). Intenta con otra imagen.'); }
+          try{ await escrituraTolerante(col('casos').doc(String(c.id)).update({ fotos: firebase.firestore.FieldValue.arrayUnion(comprimida) })); }
+          catch(err){ c.fotos.pop(); alert('❌ No se pudo guardar una de las fotos.\n\n'+explicarErrorGuardado(err)+'\n\n(también puede ser que la imagen sea muy grande).'); }
           if(c.trackingCode) await syncTrackingMirror(c);
           resolve();
         };
@@ -3889,13 +4026,13 @@ async function delFoto(casoId,idx){
   if(!confirm('¿Eliminar esta foto?'))return;
   const foto=c.fotos[idx];if(foto===undefined)return;
   try{
-    await col('casos').doc(String(c.id)).update({ fotos: firebase.firestore.FieldValue.arrayRemove(foto) });
+    await escrituraTolerante(col('casos').doc(String(c.id)).update({ fotos: firebase.firestore.FieldValue.arrayRemove(foto) }));
     c.fotos.splice(idx,1);
     if(c.trackingCode) await syncTrackingMirror(c);
     verDetalle(casoId);
   }catch(e){
     console.error('Error eliminando foto:', e);
-    alert('⚠️ No se pudo eliminar la foto (revisa tu conexión a internet). Intenta de nuevo.');
+    alert('⚠️ No se pudo eliminar la foto.\n\n'+explicarErrorGuardado(e));
   }
 }
 function verFotoGrande(src){
@@ -3928,6 +4065,7 @@ async function showReceipt(id){
     try{ await dbPut('casos',c); }catch(e){ console.error('No se pudo guardar trackingCode',e); }
   }
   sincronizado = await syncTrackingMirror(c);
+  if(sincronizado==='pendiente') toastSync('🟠 Sin conexión: el QR del recibo funcionará en cuanto se sincronice.');
   const trackUrl=trackingURL(c.trackingCode);
   document.getElementById('receipt-content').innerHTML=`
     <div class="receipt">
@@ -4831,7 +4969,9 @@ async function abrirQR(casoId){
   // para no bloquear el guardado del caso — aquí sí queremos saberlo,
   // porque este QR se lo vas a entregar a un cliente ahora mismo.
   const sincronizado = await syncTrackingMirror(c);
-  if(!sincronizado){
+  if(sincronizado==='pendiente'){
+    toastSync('🟠 Sin conexión: el QR ya está guardado y funcionará en cuanto se sincronice.');
+  } else if(!sincronizado){
     alert('⚠️ El código se generó, pero no se pudo sincronizar con el servidor todavía.\n\nEste QR probablemente NO funcionará si el cliente lo escanea ahora. Revisa tu conexión a internet y vuelve a abrir el QR de este caso antes de entregarlo.');
   }
   const url=trackingURL(c.trackingCode);
