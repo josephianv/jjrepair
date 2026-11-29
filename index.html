@@ -118,6 +118,56 @@ body.dark .topbar{background:var(--ink-900)}
 @media(prefers-reduced-motion:reduce){.sync-pill.sync::before{animation:none}}
 .sync-toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);background:var(--ink-900);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;z-index:99998;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
 .sync-toast.on{opacity:1}
+/* ── Detalle del caso: cabecera, progreso, pagos, checklist ── */
+.det-top{padding:14px 14px 0}
+.det-top .pcard{margin-bottom:0}
+.det-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.det-hero h2{font-family:var(--font-heading);font-size:22px;line-height:1.15;word-break:break-word}
+.det-hero .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;font-size:12px;opacity:.85}
+.det-acts{display:flex;gap:6px;flex-shrink:0}
+.ibtn{width:38px;height:38px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;border:1px solid;text-decoration:none;flex-shrink:0;transition:transform .12s}
+.ibtn:hover{transform:translateY(-1px)}
+body.light .ibtn{background:#fff;border-color:var(--line-light);color:var(--ink-700)}
+body.dark .ibtn{background:var(--ink-800);border-color:var(--line-dark);color:#e8e4db}
+/* fila del cliente: siempre en una sola línea (la clase .sbar se apila en columna en móvil) */
+.cli-row{display:flex;align-items:center;gap:10px;padding:10px;margin-bottom:12px}
+body.light .cli-row{border-bottom:1px solid #e0e8f0}
+body.dark .cli-row{border-bottom:1px solid #333}
+.stepper{display:flex;position:relative;padding:14px 8px 12px}
+.stepper:before{content:'';position:absolute;top:27.5px;left:10%;right:10%;height:3px;border-radius:2px;background:rgba(128,128,128,.28)}
+.stp{flex:1;text-align:center;position:relative;z-index:1;font-size:11px;font-weight:600;line-height:1.2}
+.stp .dot{width:30px;height:30px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:#d4cfc2;color:#7a7568}
+body.dark .stp .dot{background:#3a3b3f;color:#9a9a9a}
+.stp.done .dot{background:var(--blue-600);color:#fff}
+.stp.now .dot{background:var(--signal);color:#fff;box-shadow:0 0 0 5px var(--signal-glow);animation:led-pulse 1.8s ease-in-out infinite}
+.stp .sub{display:block;font-size:10px;font-weight:600;color:var(--blue-600);margin-top:3px}
+@media(prefers-reduced-motion:reduce){.stp.now .dot{animation:none}}
+.pay-sum{margin-bottom:16px}
+.pay-nums{display:flex;justify-content:space-between;gap:8px}
+.pay-nums span{display:block;font-size:11px;opacity:.65;font-weight:600}
+.pay-nums strong{font-family:var(--font-mono);font-size:19px}
+.pay-nums .pend strong{color:var(--blue-600)}
+.pay-nums>div:last-child{text-align:right}
+.pay-bar{height:7px;border-radius:4px;background:rgba(128,128,128,.25);margin:10px 0 12px;overflow:hidden}
+.pay-bar i{display:block;height:100%;background:var(--signal);border-radius:4px;transition:width .3s}
+.pay-btns{display:flex;gap:8px;flex-wrap:wrap}
+.pay-btns>button{flex:1;justify-content:center;min-width:130px}
+.pay-btns button:disabled{opacity:.45;cursor:not-allowed}
+.pay-note{font-size:11px;opacity:.65;margin:8px 0 0;line-height:1.4}
+.abono-list{margin-top:10px;border-top:1px dashed rgba(128,128,128,.35)}
+.abono-row{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:12px;border-bottom:1px solid rgba(128,128,128,.15)}
+.abono-row span{flex:1;min-width:0}
+.abono-row strong{font-family:var(--font-mono)}
+.chk-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;font-size:13px;cursor:pointer;border-bottom:1px solid rgba(128,128,128,.18)}
+.chk-row b{font-size:12px}
+.chk-ok{color:#2c8a4b}.chk-falla{color:#d23b3b}.chk-na{opacity:.5;font-weight:500}
+body.dark .chk-ok{color:#5fd68c}body.dark .chk-falla{color:#ff7b7b}
+.chk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.chk-chip{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--line-light);background:transparent;color:inherit;font-family:inherit}
+body.dark .chk-chip{border-color:var(--line-dark)}
+.chk-chip b{font-size:11px;font-weight:700;opacity:.6}
+.chk-chip.ok{border-color:#2c8a4b;background:rgba(44,138,75,.12)}.chk-chip.ok b{color:#2c8a4b;opacity:1}
+.chk-chip.falla{border-color:#d23b3b;background:rgba(210,59,59,.12)}.chk-chip.falla b{color:#d23b3b;opacity:1}
 .topbar-right span{color:#85B7EB;font-size:12px;display:flex;align-items:center;gap:5px}
 .badge-r{background:#E24B4A;color:#fff;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:600}
 .badge-a{background:#EF9F27;color:#412402;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:600}
@@ -305,7 +355,7 @@ body.dark .venta-card{background:#1e1e1e;border:1px solid #333}
 
 /* BADGES */
 .eb{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600;white-space:nowrap;letter-spacing:.2px}
-.er{background:#FAEEDA;color:#633806}.ep{background:#DFFAEB;color:#0E6B39}
+.er{background:#FAEEDA;color:#633806}.ep{background:#DFFAEB;color:#0E6B39}.ed{background:#E3F1FA;color:#0B5A86}
 .el{background:#EAF3DE;color:#27500A}.ee{background:#e8e8e8;color:#555}
 .epi{background:#FDE9D9;color:#7A3B00}.edb{background:#F3E0FB;color:#5B1B7A}
 .pp{background:#FCEBEB;color:#791F1F}.pg{background:#EAF3DE;color:#27500A}.pa{background:#FAEEDA;color:#633806}
@@ -839,6 +889,7 @@ service cloud.firestore {
         <select id="f-est" onchange="renderCasos()" style="width:150px">
           <option value="" data-i18n="todos_estados">Todos los estados</option>
           <option value="recibido" data-i18n="recibido">Recibido</option>
+          <option value="diagnostico" data-i18n="diagnostico">Diagnóstico</option>
           <option value="en proceso" data-i18n="en_proceso">En proceso</option>
           <option value="espera pieza" data-i18n="espera_pieza">En espera de pieza</option>
           <option value="espera desbloqueo" data-i18n="espera_desbloqueo">En espera de desbloqueo</option>
@@ -1042,17 +1093,22 @@ service cloud.firestore {
         </div>
         <div>
           <div class="pcard">
+            <div class="phead">📋 Checklist de recepción <span style="font-size:11px;opacity:.6;font-weight:400">(opcional — toca para marcar)</span></div>
+            <div style="padding:12px 14px"><div class="chk-grid" id="nc-chk-grid"></div></div>
+          </div>
+          <div class="pcard">
             <div class="phead">🔧 <span data-i18n="detalles_reparacion">Detalles de la reparación</span></div>
             <div style="padding:14px">
               <div class="fg fg1"><label data-i18n="descripcion_problema">Descripción del problema *</label><textarea id="nc-prob" placeholder="Describe el problema..." data-i18n-ph="describe_problema_ph"></textarea></div>
               <div class="fg2">
                 <div class="fg"><label data-i18n="precio_estimado">Precio estimado ($)</label><input type="number" id="nc-pre" min="0" step="0.01" placeholder="0.00" oninput="calcNcTotal()"></div>
                 <div class="fg"><label data-i18n="estado_pago">Estado de pago</label>
-                  <select id="nc-pago">
+                  <select id="nc-pago" onchange="ncPagoChange()">
                     <option value="pendiente" data-i18n="opt_pendiente">💳 Pendiente</option>
                     <option value="pagado" data-i18n="opt_pagado">✅ Pagado</option>
                     <option value="parcial" data-i18n="opt_parcial">⚠️ Parcial</option>
                   </select>
+                  <div id="nc-abono-wrap" style="display:none;margin-top:6px"><input type="number" id="nc-abono" min="0" step="0.01" placeholder="Abono inicial ($)" inputmode="decimal"></div>
                 </div>
               </div>
               <div class="fg2">
@@ -1194,6 +1250,8 @@ service cloud.firestore {
             <div class="cfg-body">
               <p style="font-size:12px;color:#888;margin-bottom:12px">Si algún cliente reporta que su QR o enlace de seguimiento no funciona, usa esto: revisa todos los casos que ya tienen un código de seguimiento generado y vuelve a sincronizar la información pública que ve el cliente (por si alguna sincronización falló silenciosamente en su momento).</p>
               <button class="btn-g" onclick="repararTodosLosTracking()" style="width:100%;justify-content:center" id="repair-tracking-btn">🔄 Verificar y reparar todos los QR</button>
+              <p style="font-size:12px;color:#888;margin:14px 0 8px">Si a algún caso le <strong>desaparecieron fotos o notas</strong> (por editarlo desde otro equipo), esto las busca en lo que ven los clientes en su enlace y las restaura en el caso. <strong>Hazlo ANTES de "Verificar y reparar"</strong>.</p>
+              <button class="btn-o" onclick="recuperarDesdeEspejo()" style="width:100%;justify-content:center">🛟 Recuperar fotos y notas perdidas</button>
               <p id="repair-tracking-msg" style="font-size:12px;margin-top:8px"></p>
             </div>
           </div>
@@ -1476,6 +1534,25 @@ service cloud.firestore {
   </div>
 </div>
 
+<!-- MODAL ABONO / COBRO -->
+<div id="modal-abono" class="modal-bg hide">
+  <div class="modal" style="max-width:380px">
+    <div class="mhead"><h2 id="abono-title">💵 Registrar abono</h2><button class="mclose" onclick="closeModal('modal-abono')">✕</button></div>
+    <div class="mbody">
+      <p id="abono-info" style="font-size:12px;opacity:.7;margin-bottom:12px"></p>
+      <div class="fg"><label>Monto ($)</label><input type="number" id="abono-monto" min="0" step="0.01" inputmode="decimal"></div>
+      <div class="fg"><label>Método de pago</label>
+        <select id="abono-metodo"><option value="cash">💵 Cash</option><option value="ath">💳 ATH</option><option value="ath-movil">📱 ATH Móvil</option></select>
+      </div>
+      <div class="fg"><label>Nota (opcional)</label><input type="text" id="abono-nota" maxlength="80" placeholder="Ej. Abono inicial"></div>
+      <div style="display:flex;gap:8px;margin-top:6px">
+        <button class="btn-b" id="abono-save-btn" style="flex:1;justify-content:center" onclick="guardarAbono()">Guardar abono</button>
+        <button class="btn-o" onclick="closeModal('modal-abono')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL QR DE SEGUIMIENTO -->
 <div id="modal-qr" class="modal-bg hide">
   <div class="modal" style="max-width:420px">
@@ -1510,7 +1587,7 @@ const i18n = {
     pagos_pendientes:"Pagos pendientes", configuracion:"Configuración",
     ordenes_reparacion:"🔧 Órdenes de reparación", bc_inicio_reparaciones:"Inicio › Reparaciones",
     ver_todos:"Ver todos", pago_pendiente:"Pago pendiente",
-    todos_estados:"Todos los estados", recibido:"Recibido", en_proceso:"En proceso",
+    todos_estados:"Todos los estados", recibido:"Recibido", diagnostico:"Diagnóstico", en_proceso:"En proceso",
     espera_pieza:"En espera de pieza", espera_desbloqueo:"En espera de desbloqueo",
     listo:"Listo", entregado:"Entregado",
     todos_pagos:"Todos los pagos", pendiente:"Pendiente", parcial:"Parcial", pagado:"Pagado",
@@ -1550,7 +1627,7 @@ const i18n = {
     pagos_pendientes:"Pending payments", configuracion:"Settings",
     ordenes_reparacion:"🔧 Repair orders", bc_inicio_reparaciones:"Home › Repairs",
     ver_todos:"View all", pago_pendiente:"Pending payment",
-    todos_estados:"All statuses", recibido:"Received", en_proceso:"In progress",
+    todos_estados:"All statuses", recibido:"Received", diagnostico:"Diagnosis", en_proceso:"In progress",
     espera_pieza:"Waiting for part", espera_desbloqueo:"Waiting for unlock",
     listo:"Ready", entregado:"Delivered",
     todos_pagos:"All payments", pendiente:"Pending", parcial:"Partial", pagado:"Paid",
@@ -2084,8 +2161,9 @@ async function dbPut(storeName, obj){
 async function dbDelete(storeName, key){
   if(storeName==='casos'){
     const c = casos.find(x=>String(x.id)===String(key));
-    if(c && c.trackingCode){
-      try{ await escrituraTolerante(fsDB.collection('jjrepair_tracking').doc(c.trackingCode).delete()); }
+    const codigoQR = (c&&c.trackingCode) || ((await leerCasoFresco(key))||{}).trackingCode;
+    if(codigoQR){
+      try{ await escrituraTolerante(fsDB.collection('jjrepair_tracking').doc(codigoQR).delete()); }
       catch(e){ console.error('No se pudo borrar el espejo público de seguimiento', e); }
     }
   }
@@ -2094,8 +2172,61 @@ async function dbDelete(storeName, key){
 // Copia SOLO los campos que un cliente puede ver públicamente hacia
 // jjrepair_tracking/{trackingCode}. Nunca copia teléfono ni ningún otro
 // dato del cliente, precios internos de costo, ni el resto del caso.
+// ══ ESPEJO PÚBLICO (lo que ve el cliente) — siempre construido desde el caso REAL ══
+// La copia en memoria de este equipo se carga al abrir la app y puede estar desactualizada
+// (fotos, notas o QR agregados desde otro equipo). Por eso se lee el caso real del servidor
+// (o de la caché local si no hay internet) antes de armar lo que verá el cliente.
+async function leerCasoFresco(id){
+  try{
+    const snap = await Promise.race([
+      col('casos').doc(String(id)).get(),
+      new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),4000))
+    ]);
+    return snap && snap.exists ? snap.data() : null;
+  }catch(e){ return null; }
+}
+const _fotoLivianaCache = new Map();
+async function fotoLiviana(f){
+  // Casos viejos con fotos originales pesadas → copia liviana para el cliente
+  if(f.length<=250000) return f;
+  const k=f.length+':'+f.slice(-48);
+  if(_fotoLivianaCache.has(k)) return _fotoLivianaCache.get(k);
+  const m=await comprimirImagen(f,720,0.5);
+  _fotoLivianaCache.set(k,m);
+  return m;
+}
+// Reutiliza el QR que ya exista en el servidor (pudo crearse desde otro equipo). Si no hay,
+// crea uno nuevo SOLO escribiendo ese campo (no reescribe el resto del caso).
+async function asegurarTrackingCode(c){
+  if(!c.trackingCode){
+    const fresco=await leerCasoFresco(c.id);
+    if(fresco&&fresco.trackingCode) c.trackingCode=fresco.trackingCode;
+  }
+  if(!c.trackingCode){
+    const code=genTrackingCode();
+    await escrituraTolerante(col('casos').doc(String(c.id)).update({trackingCode:code}));
+    c.trackingCode=code;
+  }
+  return c.trackingCode;
+}
+async function sincronizarCliente(c){
+  const r=await syncTrackingMirror(c);
+  if(r===false) toastSync('⚠️ Guardado, pero el cliente aún no ve el cambio en su enlace. Revisa tu conexión (Config → Reparar seguimiento QR).');
+  return r;
+}
 async function syncTrackingMirror(c){
   try{
+    const fresco = await leerCasoFresco(c.id);
+    if(fresco) Object.assign(c, fresco);        // esta copia se pone al día con el servidor
+    if(!c.trackingCode) return true;            // caso no compartido con el cliente: nada que sincronizar
+    // Fotos del espejo: nunca pasar de ~850 KB (Firestore: 1 MiB por documento)
+    const fotos=[]; let total=0, omitidas=0;
+    for(const f of (c.fotos||[])){
+      const g=await fotoLiviana(f);
+      if(total+g.length>850000){ omitidas++; continue; }
+      total+=g.length; fotos.push(g);
+    }
+    if(omitidas) console.warn(`Espejo de seguimiento: ${omitidas} foto(s) no caben en el límite de tamaño`);
     const cl = clients.find(x=>x.id===c.cid) || {};
     const mirror = {
       trackingCode: c.trackingCode,
@@ -2112,7 +2243,9 @@ async function syncTrackingMirror(c){
       fecha: c.fecha || '',
       horaIngreso: c.horaIngreso || '',
       notas: c.notas || [],
-      fotos: c.fotos || [],
+      fotos,
+      fotosTotal: (c.fotos||[]).length,
+      fotosOmitidas: omitidas,
       businessName: businessName || 'JJ Electronic Repair',
       updatedAt: Date.now()
     };
@@ -2122,6 +2255,60 @@ async function syncTrackingMirror(c){
     console.error('No se pudo sincronizar el espejo público de seguimiento', e);
     return false;
   }
+}
+// ── Recuperación: fotos/notas que el cliente aún ve en su enlace pero el caso ya no tiene ──
+async function analizarPerdidasEspejo(lista){
+  const plan=[];
+  for(const c of lista){
+    try{
+      const [fresco,mSnap]=await Promise.all([leerCasoFresco(c.id),fsDB.collection('jjrepair_tracking').doc(c.trackingCode).get()]);
+      if(!mSnap.exists) continue;
+      const m=mSnap.data(), caso=fresco||c;
+      const fotosC=caso.fotos||[], notasC=caso.notas||[];
+      const totalEspejo=Number(m.fotosTotal!=null?m.fotosTotal:(m.fotos||[]).length);
+      let faltanFotos=[];
+      if(fotosC.length<totalEspejo){
+        const tiene=new Set(fotosC);
+        faltanFotos=(m.fotos||[]).filter(f=>!tiene.has(f)).slice(0,totalEspejo-fotosC.length);
+      }
+      let faltanNotas=[];
+      if(notasC.length<(m.notas||[]).length){
+        const tiene=new Set(notasC.map(n=>JSON.stringify(n)));
+        faltanNotas=(m.notas||[]).filter(n=>!tiene.has(JSON.stringify(n)));
+      }
+      if(faltanFotos.length||faltanNotas.length) plan.push({c,faltanFotos,faltanNotas});
+    }catch(e){ console.warn('No se pudo analizar el caso',c.id,e); }
+  }
+  return plan;
+}
+async function recuperarDesdeEspejo(previo){
+  const msg=document.getElementById('repair-tracking-msg');
+  const lista=casos.filter(c=>c.trackingCode);
+  if(!lista.length){ if(!previo) alert('No hay casos con QR de seguimiento generado.'); return 0; }
+  if(msg){ msg.style.color='#888'; msg.textContent='Buscando fotos y notas que faltan…'; }
+  const plan=await analizarPerdidasEspejo(lista);
+  if(!plan.length){
+    if(msg&&!previo){ msg.style.color='#2C6E1A'; msg.textContent='✅ No falta nada: todos los casos tienen las fotos y notas que ven sus clientes.'; }
+    return 0;
+  }
+  const nf=plan.reduce((t,x)=>t+x.faltanFotos.length,0), nn=plan.reduce((t,x)=>t+x.faltanNotas.length,0);
+  if(!confirm(`Se encontraron ${nf} foto(s) y ${nn} nota(s) en el enlace de ${plan.length} cliente(s) que YA NO están en sus casos (se perdieron al editar el caso desde otro equipo).\n\n¿Restaurarlas en los casos?`)){
+    if(msg) msg.textContent='';
+    return 0;
+  }
+  let ok=0;
+  for(const x of plan){
+    const cambios={};
+    if(x.faltanFotos.length) cambios.fotos=firebase.firestore.FieldValue.arrayUnion(...x.faltanFotos);
+    if(x.faltanNotas.length) cambios.notas=firebase.firestore.FieldValue.arrayUnion(...x.faltanNotas);
+    try{
+      await escrituraTolerante(col('casos').doc(String(x.c.id)).update(cambios));
+      await syncTrackingMirror(x.c);
+      ok++;
+    }catch(e){ console.error('No se pudo restaurar el caso',x.c.id,e); }
+  }
+  if(msg){ msg.style.color=ok===plan.length?'#2C6E1A':'#c0392b'; msg.textContent=`${ok===plan.length?'✅':'⚠️'} Restauradas fotos/notas en ${ok} de ${plan.length} caso(s).`; }
+  return ok;
 }
 async function repararTodosLosTracking(){
   const btn=document.getElementById('repair-tracking-btn');
@@ -2134,6 +2321,8 @@ async function repararTodosLosTracking(){
   }
   if(!confirm(`Se revisarán ${conCodigo.length} caso(s) con QR ya generado. Esto puede tardar unos segundos. ¿Continuar?`))return;
   btn.disabled=true; btn.textContent='Verificando...';
+  // Primero recuperar: reconstruir un espejo desde un caso al que le faltan fotos destruiría la última copia.
+  try{ await recuperarDesdeEspejo(true); }catch(e){ console.warn('Recuperación previa falló',e); }
   msg.style.color='#888'; msg.textContent='Revisando 0/'+conCodigo.length+'...';
   let ok=0, fallidos=[];
   for(let i=0;i<conCodigo.length;i++){
@@ -2186,7 +2375,8 @@ function explicarErrorGuardado(e){
     'cancelled': 'La operación se canceló (se cerró la app o se perdió conexión a mitad de guardar).',
     'not-found': 'El documento al que se intentaba escribir no existe.',
     'already-exists': 'Ya existe un registro con ese identificador.',
-    'failed-precondition': 'El guardado no cumplió una condición requerida por las reglas de Firestore.'
+    'failed-precondition': 'El guardado no cumplió una condición requerida por las reglas de Firestore.',
+    'invalid-argument': 'El registro es DEMASIADO GRANDE (Firestore permite 1 MB por caso): casi siempre son fotos muy pesadas. Usa menos fotos o fotos más livianas.'
   };
   const explicacion = mapa[code] || (e&&e.message) || 'Error desconocido.';
   return `[${code||'sin código'}] ${explicacion}`;
@@ -2449,8 +2639,8 @@ function clienteCredito(id){
 }
 function ico(t){return t==='celular'?'📱':t==='laptop'?'💻':t==='tablet'?'📱':t==='computadora'?'🖥️':t==='consola'?'🎮':'🔌'}
 function bEst(e){
-  const m={'recibido':'er','en proceso':'ep','espera pieza':'epi','espera desbloqueo':'edb','listo':'el','entregado':'ee'};
-  const k={'recibido':'recibido','en proceso':'en_proceso','espera pieza':'espera_pieza','espera desbloqueo':'espera_desbloqueo','listo':'listo','entregado':'entregado'};
+  const m={'recibido':'er','diagnostico':'ed','en proceso':'ep','espera pieza':'epi','espera desbloqueo':'edb','listo':'el','entregado':'ee'};
+  const k={'recibido':'recibido','diagnostico':'diagnostico','en proceso':'en_proceso','espera pieza':'espera_pieza','espera desbloqueo':'espera_desbloqueo','listo':'listo','entregado':'entregado'};
   const dict=i18n[currentLang]||i18n.es;
   const label=dict[k[e]]||e;
   return`<span class="eb ${m[e]||'er'}">${label}</span>`;
@@ -2474,7 +2664,7 @@ function updateBadges(){
 }
 function renderStats(){
   const total=casos.length,act=casos.filter(c=>c.estado!=='entregado').length,listos=casos.filter(c=>c.estado==='listo').length;
-  const cobrado=casos.filter(c=>c.pago==='pagado').reduce((s,c)=>s+Number(c.precio||0),0)
+  const cobrado=totalesPagoCasos(casos).cobrado
     + ventas.reduce((s,v)=>s+Number(v.total||0),0);
   document.getElementById('stats-r').innerHTML=`
     <div class="sbox"><div class="n">${total}</div><div class="l">Total casos</div></div>
@@ -3444,10 +3634,24 @@ async function guardarCaso(){
   const basePrice=parseFloat(document.getElementById('nc-pre').value)||0;
   const applyTax=document.getElementById('nc-tax').checked;
   const precio=applyTax?+(basePrice*1.115).toFixed(2):basePrice;
+  // Pago inicial: "Pagado" = un abono por el total; "Parcial" = abono inicial indicado.
+  const pagoSel=document.getElementById('nc-pago').value;
+  const metodoSel=document.getElementById('nc-tipopago').value;
+  let abonos=[];
+  if(pagoSel==='pagado'&&precio>0)abonos=[nuevoAbono(precio,metodoSel||'cash','Pago al recibir')];
+  if(pagoSel==='parcial'){
+    const ab=parseFloat(document.getElementById('nc-abono').value);
+    if(!(precio>0)){alert('⚠️ Para un pago parcial define primero el precio estimado.');return}
+    if(!(ab>0)||ab>=precio){alert('⚠️ Para "Parcial" escribe un abono inicial mayor que 0 y menor que el total.');return}
+    abonos=[nuevoAbono(ab,metodoSel||'cash','Abono inicial')];
+  }
+  const pagoFinal=abonos.length?estadoPagoDe(precio,sumaAbonos(abonos)):pagoSel;
+  const uAuth=(typeof fbAuth!=='undefined'&&fbAuth&&fbAuth.currentUser)?fbAuth.currentUser:null;
+  const tecnico=uAuth?(uAuth.displayName||String(uAuth.email||'').split('@')[0]):'';
   const pwEquipoPlano=document.getElementById('nc-pw').value.trim();
   const pwEquipoCifrado=await cifrarPwEquipo(pwEquipoPlano);
   const ahora=new Date();
-  const c={id:uid(),cid,tipo,modelo,serial:document.getElementById('nc-ser').value.trim(),pwEquipo:pwEquipoCifrado,prob,precio,precioBase:basePrice,ivu:applyTax,pago:document.getElementById('nc-pago').value,tipoPago:document.getElementById('nc-tipopago').value,estado:'recibido',fecha:ahora.toISOString().slice(0,10),horaIngreso:ahora.toLocaleTimeString('es-PR',{hour:'2-digit',minute:'2-digit'}),notas:[],fotos:[...ncFotos]};
+  const c={id:uid(),cid,tipo,modelo,serial:document.getElementById('nc-ser').value.trim(),pwEquipo:pwEquipoCifrado,prob,precio,precioBase:basePrice,ivu:applyTax,pago:pagoFinal,abonos,tecnico,checklist:{...ncChecklist},tipoPago:metodoSel,estado:'recibido',fecha:ahora.toISOString().slice(0,10),horaIngreso:ahora.toLocaleTimeString('es-PR',{hour:'2-digit',minute:'2-digit'}),notas:[],fotos:[...ncFotos]};
   try{
     await dbPut('casos',c);
   }catch(e){
@@ -3460,6 +3664,7 @@ async function guardarCaso(){
   ncFotos=[];renderNcPhotoGrid();
   ['nc-mod','nc-ser','nc-pw','nc-prob','nc-pre'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
   document.getElementById('nc-cli').value='';document.getElementById('nc-cli-buscar').value='';document.getElementById('nc-cli-match').style.display='none';document.getElementById('nc-tipo').value='';document.getElementById('nc-pago').value='pendiente';document.getElementById('nc-tipopago').value='';document.getElementById('nc-tax').checked=false;calcNcTotal();
+  ncChecklist={};renderNcChecklist();document.getElementById('nc-abono').value='';ncPagoChange();
   updateAll();go('casos');
 }
 async function delCaso(id){
@@ -3492,14 +3697,17 @@ function verDetalle(id){
   const notasHTML=(c.notas||[]).map((n,i)=>fmtNotaTag(n,i,c.id)).join('')||'<span style="font-size:12px;opacity:.5">Sin notas</span>';
   const fotosHTML=(c.fotos||[]).map((f,i)=>`<div class="photo-item"><img src="${escHtml(f)}" class="photo-thumb" onclick="verFotoGrande('${f.replace(/'/g,"\\'")}')" title="Ver foto"><button class="photo-del" onclick="event.stopPropagation();delFoto('${c.id}',${i})" title="Eliminar foto">✕</button></div>`).join('');
   document.getElementById('detalle-body').innerHTML=`
+  <div class="det-top">${detHeroHTML(c)}${stepperHTML(c)}</div>
   <div class="det-grid">
     <div>
       <div class="pcard">
         <div class="phead">👤 Cliente y equipo</div>
         <div style="padding:12px">
-          <div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:7px;margin-bottom:12px" class="sbar" style="border:none">
+          <div class="cli-row">
             <div class="avt">${escHtml(ini)}</div>
-            <div><div style="font-size:14px;font-weight:600">${escHtml(cl.nombre)}</div><div style="font-size:12px;opacity:.7">${escHtml(cl.tel)}${cl.email?' · '+escHtml(cl.email):''}</div></div>
+            <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">${escHtml(cl.nombre)}</div><div style="font-size:12px;opacity:.7">${escHtml(cl.tel)}${cl.email?' · '+escHtml(cl.email):''}</div></div>
+            ${cl.tel?`<a class="ibtn" title="Llamar" href="tel:${escHtml(String(cl.tel).replace(/[^\d+]/g,''))}">📞</a>`:''}
+            <button class="ibtn" title="WhatsApp" onclick="openWA('${c.id}')">💬</button>
           </div>
           <div class="det-row"><span class="det-l">Equipo</span><span class="det-v">${ico(c.tipo)} ${escHtml(c.modelo)}</span></div>
           <div class="det-row"><span class="det-l">Tipo</span><span class="det-v">${escHtml(c.tipo)}</span></div>
@@ -3508,6 +3716,10 @@ function verDetalle(id){
           <div class="det-row"><span class="det-l">Fecha entrada</span><span class="det-v">${fmtD(c.fecha)}${c.horaIngreso?' — '+escHtml(c.horaIngreso):''}</span></div>
           <div class="det-row"><span class="det-l">Problema</span><span class="det-v" style="max-width:55%;font-weight:400;white-space:normal;text-align:right">${escHtml(c.prob)}</span></div>
         </div>
+      </div>
+      <div class="pcard">
+        <div class="phead">📋 Checklist de recepción</div>
+        <div id="chk-card-${c.id}" style="padding:4px 14px 12px">${checklistRowsHTML(c)}</div>
       </div>
       <div class="pcard">
         <div class="phead" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px">
@@ -3562,17 +3774,14 @@ function verDetalle(id){
           </div>
           <p style="font-size:12px;opacity:.6;font-weight:600;margin-bottom:8px">Estado de reparación</p>
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">
-            ${['recibido','en proceso','espera pieza','espera desbloqueo','listo','entregado'].map(e=>{
-              const k={'recibido':'recibido','en proceso':'en_proceso','espera pieza':'espera_pieza','espera desbloqueo':'espera_desbloqueo','listo':'listo','entregado':'entregado'};
+            ${['recibido','diagnostico','en proceso','espera pieza','espera desbloqueo','listo','entregado'].map(e=>{
+              const k={'recibido':'recibido','diagnostico':'diagnostico','en proceso':'en_proceso','espera pieza':'espera_pieza','espera desbloqueo':'espera_desbloqueo','listo':'listo','entregado':'entregado'};
               const dict=i18n[currentLang]||i18n.es;
               const label=dict[k[e]]||e;
               return`<button class="est-btn ${c.estado===e?'sel':''}" onclick="cambEst('${c.id}','${e}')">${label}</button>`;
             }).join('')}
           </div>
-          <p style="font-size:12px;opacity:.6;font-weight:600;margin-bottom:8px">Estado de pago</p>
-          <div style="display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap">
-            ${['pendiente','parcial','pagado'].map(p=>`<button class="est-btn ${c.pago===p?'sel':''}" onclick="cambPago('${c.id}','${p}')">${p}</button>`).join('')}
-          </div>
+          ${pagoResumenHTML(c)}
           <p style="font-size:12px;opacity:.6;font-weight:600;margin-bottom:8px">Método de pago</p>
           <div style="display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap">
             ${[{v:'',l:'Sin especificar'},{v:'cash',l:'💵 Cash'},{v:'ath',l:'💳 ATH'},{v:'ath-movil',l:'📱 ATH Móvil'}].map(m=>`<button class="est-btn ${(c.tipoPago||'')===(m.v)?'sel':''}" onclick="cambTipoPago('${c.id}','${m.v}')">${m.l}</button>`).join('')}
@@ -3630,10 +3839,7 @@ async function addNota(cid){
     // Si este caso ya tiene QR de seguimiento activo, el cliente debe ver
     // la nota nueva también — igual que en abrirQR/showReceipt, se verifica
     // de verdad en vez de asumir que se sincronizó.
-    if(c.trackingCode){
-      const ok = await syncTrackingMirror(c);
-      if(!ok) console.warn('Nota guardada, pero no se pudo actualizar lo que ve el cliente en su enlace de seguimiento.');
-    }
+    await sincronizarCliente(c);
   }catch(e){
     console.error('Error guardando nota:', e);
     alert('⚠️ No se pudo guardar la nota.\n\n'+explicarErrorGuardado(e)+'\n\nEl texto sigue en el cuadro — intenta de nuevo.');
@@ -3655,7 +3861,7 @@ async function delNota(cid,idx){
     c.notas.splice(idx,1);
     const list=document.getElementById('note-list-'+cid);
     if(list) list.innerHTML=c.notas.length?c.notas.map((n,i)=>fmtNotaTag(n,i,cid)).join(''):'<span style="font-size:12px;opacity:.5">Sin notas</span>';
-    if(c.trackingCode) await syncTrackingMirror(c);
+    await sincronizarCliente(c);
   }catch(e){
     console.error('Error eliminando nota:', e);
     alert('⚠️ No se pudo eliminar la nota.\n\n'+explicarErrorGuardado(e));
@@ -3663,25 +3869,15 @@ async function delNota(cid,idx){
 }
 async function cambEst(id,est){
   const c=casos.find(x=>x.id===id);if(!c)return;
-  const estadoAnterior=c.estado;
   const eraListo=c.estado==='listo';
-  c.estado=est;
   try{
-    await dbPut('casos',c);
+    // Solo se escribe el campo "estado": las fotos, notas y el QR del caso no se tocan.
+    await guardarCambiosCaso(c,{estado:est},cc=>{cc.estado=est;});
   }catch(e){
     console.error('Error cambiando estado del caso:', e);
-    c.estado=estadoAnterior; // revertir: no fingir que se guardó si no se guardó
     alert('⚠️ No se pudo guardar el cambio de estado.\n\n'+explicarErrorGuardado(e));
     verDetalle(id);
     return;
-  }
-  // dbPut ya intenta sincronizar lo que ve el cliente en su enlace de
-  // seguimiento, pero falla en silencio para no bloquear el guardado del
-  // caso. Este es el dato que más le importa al cliente ver actualizado,
-  // así que aquí sí lo verificamos de verdad.
-  if(c.trackingCode){
-    const ok = await syncTrackingMirror(c);
-    if(!ok) console.warn('El estado se guardó, pero el cliente podría estar viendo un estado desactualizado en su enlace de seguimiento.');
   }
   verDetalle(id);updateBadges();
   // Si el caso recién pasó a "listo" (y no lo estaba ya), ofrecemos
@@ -3751,8 +3947,9 @@ async function addPieza(cid){
       const nuevoPrecio=casoData.ivu?+(nuevaBase*1.115).toFixed(2):nuevaBase;
       const nuevasPiezas=[...(casoData.piezas||[]),piezaNueva];
       tx.update(itemRef,{stock:nuevoStock});
-      tx.update(casoRef,{piezas:nuevasPiezas,precioBase:nuevaBase,precio:nuevoPrecio});
-      return {nuevoStock,nuevaBase,nuevoPrecio,nuevasPiezas};
+      const nuevoPago=pagoTrasCambioPrecio(casoData,nuevoPrecio);
+      tx.update(casoRef,{piezas:nuevasPiezas,precioBase:nuevaBase,precio:nuevoPrecio,pago:nuevoPago});
+      return {nuevoStock,nuevaBase,nuevoPrecio,nuevasPiezas,nuevoPago};
     });
   }catch(e){
     console.error('Error agregando pieza:',e);
@@ -3765,7 +3962,8 @@ async function addPieza(cid){
   c.piezas=resultado.nuevasPiezas;
   c.precioBase=resultado.nuevaBase;
   c.precio=resultado.nuevoPrecio;
-  if(c.trackingCode) await syncTrackingMirror(c);
+  c.pago=resultado.nuevoPago;
+  await sincronizarCliente(c);
   inp.value='';cantInp.value='1';
   verDetalle(cid);updateBadges();
 }
@@ -3797,13 +3995,14 @@ async function delPieza(cid,idx){
       const baseActual=casoData.precioBase!=null?Number(casoData.precioBase):Number(casoData.precio)||0;
       const nuevaBase=Math.max(0,+(baseActual-costoPieza).toFixed(2));
       const nuevoPrecio=casoData.ivu?+(nuevaBase*1.115).toFixed(2):nuevaBase;
-      tx.update(casoRef,{piezas:nuevasPiezas,precioBase:nuevaBase,precio:nuevoPrecio});
+      const nuevoPago=pagoTrasCambioPrecio(casoData,nuevoPrecio);
+      tx.update(casoRef,{piezas:nuevasPiezas,precioBase:nuevaBase,precio:nuevoPrecio,pago:nuevoPago});
       let nuevoStock=null;
       if(itemSnap && itemSnap.exists){
         nuevoStock=Number(itemSnap.data().stock)+Number(p.cantidad);
         tx.update(itemRef,{stock:nuevoStock});
       }
-      return {nuevaBase,nuevoPrecio,nuevasPiezas,nuevoStock};
+      return {nuevaBase,nuevoPrecio,nuevasPiezas,nuevoStock,nuevoPago};
     });
   }catch(e){
     console.error('Error quitando pieza:',e);
@@ -3814,25 +4013,218 @@ async function delPieza(cid,idx){
   c.piezas=resultado.nuevasPiezas;
   c.precioBase=resultado.nuevaBase;
   c.precio=resultado.nuevoPrecio;
+  c.pago=resultado.nuevoPago;
   if(resultado.nuevoStock!=null){
     const item=inventario.find(x=>x.id===p.id);
     if(item) item.stock=resultado.nuevoStock;
   }
-  if(c.trackingCode) await syncTrackingMirror(c);
+  await sincronizarCliente(c);
   verDetalle(cid);updateBadges();
 }
+// ══ ABONOS (pagos parciales), CHECKLIST DE RECEPCIÓN y CABECERA DEL DETALLE ═════
+const METODOS_PAGO={cash:'💵 Cash',ath:'💳 ATH','ath-movil':'📱 ATH Móvil'};
+function fechaLocalISO(d){d=d||new Date();const p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`}
+function sumaAbonos(abonos){return +((abonos||[]).reduce((s,a)=>s+Number(a.monto||0),0)).toFixed(2)}
+// Casos anteriores a los abonos: "pagado" sin lista de abonos = todo el total ya abonado.
+function abonadoDe(c){
+  if(Array.isArray(c.abonos)&&c.abonos.length) return sumaAbonos(c.abonos);
+  return c.pago==='pagado'?Number(c.precio||0):0;
+}
+function pendienteDe(c){return Math.max(0,+(Number(c.precio||0)-abonadoDe(c)).toFixed(2))}
+// Nombre legible del estado (el valor interno de "diagnostico" no lleva tilde).
+function estadoTexto(e){return e==='diagnostico'?'Diagnóstico':e}
+// Totales de reparaciones según lo REALMENTE abonado.
+//  cobrado  = todo lo abonado (incluye los abonos de casos con pago parcial)
+//  pendiente = precio de los casos sin ningún abono
+//  parcial  = SALDO que falta de los casos con pago parcial
+// Se mantiene la identidad: cobrado + pendiente + parcial = total facturado de reparaciones.
+function totalesPagoCasos(lista){
+  let cobrado=0,pendiente=0,parcial=0;
+  (lista||[]).forEach(c=>{
+    cobrado+=abonadoDe(c);
+    if(c.pago==='pendiente')pendiente+=Number(c.precio||0);
+    else if(c.pago==='parcial')parcial+=pendienteDe(c);
+  });
+  return{cobrado:+cobrado.toFixed(2),pendiente:+pendiente.toFixed(2),parcial:+parcial.toFixed(2)};
+}
+function estadoPagoDe(precio,abonado){
+  precio=Number(precio||0);abonado=Number(abonado||0);
+  if(precio>0&&abonado>=precio-0.005)return'pagado';
+  if(abonado>0)return'parcial';
+  return'pendiente';
+}
+// Si cambia el precio de un caso que ya tiene abonos, el estado de pago se recalcula solo.
+function pagoTrasCambioPrecio(casoData,nuevoPrecio){
+  const ab=Array.isArray(casoData.abonos)?casoData.abonos:[];
+  return ab.length?estadoPagoDe(nuevoPrecio,sumaAbonos(ab)):casoData.pago;
+}
+function nuevoAbono(monto,metodo,nota){
+  const d=new Date();
+  return{id:uid(),monto:+Number(monto).toFixed(2),metodo:metodo||'cash',fecha:fechaLocalISO(d),hora:d.toLocaleTimeString('es-PR',{hour:'2-digit',minute:'2-digit'}),nota:nota||''};
+}
+// Escritura atómica de varios campos de un caso (sin reescribir el documento completo).
+async function guardarCambiosCaso(c,cambios,aplicarLocal){
+  await escrituraTolerante(col('casos').doc(String(c.id)).update(cambios));
+  aplicarLocal(c); // reflejar localmente SOLO después de confirmar el guardado
+  return await sincronizarCliente(c); // lee el caso real; si no está compartido no hace nada
+}
+
+let currentAbonoCasoId=null, abonoEntregar=false;
+function openAbono(casoId,entregar){
+  const c=casos.find(x=>x.id===casoId);if(!c)return;
+  const total=Number(c.precio||0), pend=pendienteDe(c);
+  if(!(total>0)){alert('⚠️ Primero define el precio del caso (✏️ Editar precio).');return}
+  if(pend<=0){alert('✅ Este caso ya está pagado por completo.');return}
+  currentAbonoCasoId=casoId;abonoEntregar=!!entregar;
+  document.getElementById('abono-title').textContent=entregar?'✅ Cobrar y entregar':'💵 Registrar abono';
+  document.getElementById('abono-info').textContent=`Total $${total.toFixed(2)} · Abonado $${abonadoDe(c).toFixed(2)} · Pendiente $${pend.toFixed(2)}`;
+  const m=document.getElementById('abono-monto');m.value=pend.toFixed(2);m.readOnly=!!entregar;
+  document.getElementById('abono-metodo').value=METODOS_PAGO[c.tipoPago]?c.tipoPago:'cash';
+  document.getElementById('abono-nota').value=entregar?'Pago final al entregar':'';
+  document.getElementById('abono-save-btn').textContent=entregar?'Cobrar y entregar':'Guardar abono';
+  openModal('modal-abono');
+}
+async function guardarAbono(){
+  const c=casos.find(x=>x.id===currentAbonoCasoId);if(!c)return;
+  const monto=+parseFloat(document.getElementById('abono-monto').value||'0').toFixed(2);
+  const pend=pendienteDe(c);
+  if(!(monto>0)){alert('⚠️ Escribe un monto mayor que 0.');return}
+  if(monto>pend+0.005){alert(`⚠️ El monto ($${monto.toFixed(2)}) es mayor que lo pendiente ($${pend.toFixed(2)}).`);return}
+  const metodo=document.getElementById('abono-metodo').value;
+  const abono=nuevoAbono(monto,metodo,document.getElementById('abono-nota').value.trim());
+  const nuevoPago=estadoPagoDe(c.precio,abonadoDe(c)+monto);
+  const entregar=abonoEntregar;
+  const cambios={abonos:firebase.firestore.FieldValue.arrayUnion(abono),pago:nuevoPago,tipoPago:metodo};
+  if(entregar)cambios.estado='entregado';
+  const btn=document.getElementById('abono-save-btn');btn.disabled=true;
+  try{
+    await guardarCambiosCaso(c,cambios,cc=>{cc.abonos=(cc.abonos||[]).concat([abono]);cc.pago=nuevoPago;cc.tipoPago=metodo;if(entregar)cc.estado='entregado';});
+  }catch(e){
+    console.error('Error guardando abono:',e);
+    alert('⚠️ No se pudo guardar el abono.\n\n'+explicarErrorGuardado(e));
+    btn.disabled=false;return;
+  }
+  btn.disabled=false;closeModal('modal-abono');verDetalle(c.id);updateBadges();
+}
+async function cobrarYEntregar(id){
+  const c=casos.find(x=>x.id===id);if(!c)return;
+  if(c.estado==='entregado'&&pendienteDe(c)<=0){alert('Este caso ya fue entregado y está pagado.');return}
+  if(c.estado!=='listo'&&c.estado!=='entregado'&&!confirm('El equipo aún no está marcado como "Listo". ¿Cobrar y entregar de todos modos?'))return;
+  if(pendienteDe(c)>0){openAbono(id,true);return}
+  if(!confirm('No hay saldo pendiente. ¿Marcar el equipo como entregado?'))return;
+  try{
+    await guardarCambiosCaso(c,{estado:'entregado',pago:'pagado'},cc=>{cc.estado='entregado';cc.pago='pagado';});
+  }catch(e){alert('⚠️ No se pudo marcar como entregado.\n\n'+explicarErrorGuardado(e));return}
+  verDetalle(id);updateBadges();
+}
+async function delAbono(casoId,abonoId){
+  const c=casos.find(x=>x.id===casoId);if(!c||!Array.isArray(c.abonos))return;
+  const a=c.abonos.find(x=>x.id===abonoId);if(!a)return;
+  if(!confirm(`¿Eliminar el abono de $${Number(a.monto).toFixed(2)}?`))return;
+  const restantes=c.abonos.filter(x=>x.id!==abonoId);
+  const nuevoPago=estadoPagoDe(c.precio,sumaAbonos(restantes));
+  try{
+    await guardarCambiosCaso(c,{abonos:firebase.firestore.FieldValue.arrayRemove(a),pago:nuevoPago},cc=>{cc.abonos=restantes;cc.pago=nuevoPago;});
+  }catch(e){alert('⚠️ No se pudo eliminar el abono.\n\n'+explicarErrorGuardado(e));return}
+  verDetalle(casoId);updateBadges();
+}
+
+// ── Checklist de recepción: null → Funciona → Falla → Sin revisar ──
+const CHECKLIST_ITEMS=[{k:'pantalla',l:'Pantalla'},{k:'touch',l:'Touch'},{k:'camara',l:'Cámara'},{k:'wifi',l:'Wi-Fi'},{k:'bluetooth',l:'Bluetooth'},{k:'carga',l:'Carga'},{k:'botones',l:'Botones'},{k:'audio',l:'Audio'}];
+function chkNext(v){return !v?'ok':(v==='ok'?'falla':null)}
+function chkTexto(v){return v==='ok'?'Funciona':v==='falla'?'Falla':'Sin revisar'}
+function chkResumenTexto(c){
+  const ck=c.checklist||{};
+  return CHECKLIST_ITEMS.filter(i=>ck[i.k]).map(i=>`${i.l} ${ck[i.k]==='ok'?'✓':'✗'}`).join(' · ');
+}
+function checklistRowsHTML(c){
+  const ck=c.checklist||{};
+  const filas=CHECKLIST_ITEMS.map(i=>`<div class="chk-row" onclick="cicloChecklist('${c.id}','${i.k}')"><span>${i.l}</span><b class="chk-${ck[i.k]||'na'}">${chkTexto(ck[i.k])}</b></div>`).join('');
+  return filas+(CHECKLIST_ITEMS.some(i=>ck[i.k])?'':'<p class="pay-note">Toca cada línea para marcarla: Funciona → Falla → Sin revisar.</p>');
+}
+async function cicloChecklist(casoId,key){
+  const c=casos.find(x=>x.id===casoId);if(!c)return;
+  const sig=chkNext((c.checklist||{})[key]||null);
+  try{
+    // Ruta con punto: cambia SOLO esa casilla, sin tocar las demás ni el resto del caso.
+    await escrituraTolerante(col('casos').doc(String(c.id)).update({['checklist.'+key]:sig===null?firebase.firestore.FieldValue.delete():sig}));
+  }catch(e){alert('⚠️ No se pudo guardar el checklist.\n\n'+explicarErrorGuardado(e));return}
+  if(!c.checklist)c.checklist={};
+  if(sig===null)delete c.checklist[key];else c.checklist[key]=sig;
+  const el=document.getElementById('chk-card-'+casoId);if(el)el.innerHTML=checklistRowsHTML(c);
+}
+let ncChecklist={};
+function renderNcChecklist(){
+  const el=document.getElementById('nc-chk-grid');if(!el)return;
+  el.innerHTML=CHECKLIST_ITEMS.map(i=>{const v=ncChecklist[i.k]||'';return `<button type="button" class="chk-chip ${v}" onclick="cicloChecklistNC('${i.k}')">${i.l}<b>${v==='ok'?'✓ Funciona':v==='falla'?'✗ Falla':'—'}</b></button>`}).join('');
+}
+function cicloChecklistNC(k){
+  const sig=chkNext(ncChecklist[k]||null);
+  if(sig===null)delete ncChecklist[k];else ncChecklist[k]=sig;
+  renderNcChecklist();
+}
+function ncPagoChange(){
+  const w=document.getElementById('nc-abono-wrap');
+  if(w)w.style.display=document.getElementById('nc-pago').value==='parcial'?'block':'none';
+}
+renderNcChecklist();
+
+// ── Piezas visuales del detalle ──
+function detHeroHTML(c){
+  const num='#'+String(c.id).slice(-4).toUpperCase();
+  return `<div class="det-hero">
+    <div style="min-width:0">
+      <h2>${ico(c.tipo)} ${escHtml(c.modelo)}</h2>
+      <div class="meta">${bEst(c.estado)}<span>${escHtml(num)} · ${fmtD(c.fecha)}${c.tecnico?' · '+escHtml(c.tecnico):''}</span></div>
+    </div>
+    <div class="det-acts">
+      <button class="ibtn" title="Recibo / imprimir" onclick="showReceipt('${c.id}')">🖨</button>
+      <button class="ibtn" title="WhatsApp" onclick="openWA('${c.id}')">💬</button>
+      <button class="ibtn" title="QR de seguimiento" onclick="abrirQR('${c.id}')">🔗</button>
+    </div>
+  </div>`;
+}
+function stepperHTML(c){
+  const pasos=['Recibido','Diagnóstico','En reparación','Listo','Entregado'];
+  const pos=c.estado==='entregado'?4:c.estado==='listo'?3:c.estado==='recibido'?0:c.estado==='diagnostico'?1:2; // en proceso / espera pieza / espera desbloqueo → "En reparación"
+  const espera=c.estado==='espera pieza'?'Esperando pieza':c.estado==='espera desbloqueo'?'Esperando desbloqueo':'';
+  return `<div class="pcard"><div class="stepper">${pasos.map((l,i)=>{
+    const cls=i<pos||(i===4&&pos===4)?'done':(i===pos?'now':'');
+    return `<div class="stp ${cls}"><div class="dot">${cls==='done'?'✓':i+1}</div>${l}${i===pos&&espera?`<span class="sub">${espera}</span>`:''}</div>`;
+  }).join('')}</div></div>`;
+}
+function pagoResumenHTML(c){
+  const total=Number(c.precio||0),abonado=abonadoDe(c),pend=pendienteDe(c);
+  const pct=total>0?Math.min(100,Math.round(abonado/total*100)):(c.pago==='pagado'?100:0);
+  const abonos=Array.isArray(c.abonos)?c.abonos:[];
+  const legacy=c.pago==='parcial'&&!abonos.length;
+  return `<div class="pay-sum">
+    <p style="font-size:12px;opacity:.6;font-weight:600;margin-bottom:8px">Pago</p>
+    <div class="pay-nums">
+      <div><span>Total</span><strong>$${total.toFixed(2)}</strong></div>
+      <div><span>Abonado</span><strong>$${abonado.toFixed(2)}</strong></div>
+      <div class="pend"><span>Pendiente</span><strong>$${pend.toFixed(2)}</strong></div>
+    </div>
+    <div class="pay-bar"><i style="width:${pct}%"></i></div>
+    ${legacy?'<p class="pay-note" style="margin:0 0 8px">Este caso tenía “pago parcial” sin monto registrado. Registra los abonos para llevar la cuenta exacta.</p>':''}
+    <div class="pay-btns">
+      <button class="btn-o" ${pend<=0?'disabled':''} onclick="openAbono('${c.id}',false)">Registrar abono</button>
+      <button class="btn-b" ${c.estado==='entregado'&&pend<=0?'disabled':''} onclick="cobrarYEntregar('${c.id}')">Cobrar y entregar</button>
+    </div>
+    ${abonos.length?`<div class="abono-list">${abonos.map(a=>`<div class="abono-row"><span>${fmtD(a.fecha)} · ${METODOS_PAGO[a.metodo]||escHtml(a.metodo||'—')}${a.nota?' · '+escHtml(a.nota):''}</span><strong>$${Number(a.monto).toFixed(2)}</strong>${userRole==='admin'?`<button class="xb d" style="padding:3px 7px" title="Eliminar abono" onclick="delAbono('${c.id}','${a.id}')">✕</button>`:''}</div>`).join('')}</div>`:''}
+  </div>`;
+}
+
 async function cambPago(id,pago){
   const c=casos.find(x=>x.id===id);if(!c)return;
-  const anterior=c.pago; c.pago=pago;
-  try{ await dbPut('casos',c); }
-  catch(e){ console.error('Error cambiando estado de pago:',e); c.pago=anterior; alert('⚠️ No se pudo guardar.\n\n'+explicarErrorGuardado(e)); }
+  try{ await guardarCambiosCaso(c,{pago},cc=>{cc.pago=pago;}); }
+  catch(e){ console.error('Error cambiando estado de pago:',e); alert('⚠️ No se pudo guardar.\n\n'+explicarErrorGuardado(e)); }
   verDetalle(id);
 }
 async function cambTipoPago(id,tipo){
   const c=casos.find(x=>x.id===id);if(!c)return;
-  const anterior=c.tipoPago; c.tipoPago=tipo;
-  try{ await dbPut('casos',c); }
-  catch(e){ console.error('Error cambiando método de pago:',e); c.tipoPago=anterior; alert('⚠️ No se pudo guardar.\n\n'+explicarErrorGuardado(e)); }
+  try{ await guardarCambiosCaso(c,{tipoPago:tipo},cc=>{cc.tipoPago=tipo;}); }
+  catch(e){ console.error('Error cambiando método de pago:',e); alert('⚠️ No se pudo guardar.\n\n'+explicarErrorGuardado(e)); }
   verDetalle(id);
 }
 
@@ -3874,14 +4266,15 @@ async function guardarPrecio(){
   const applyTax=document.getElementById('precio-tax').checked;
   const total=applyTax?+(base*1.115).toFixed(2):base;
   const tp=document.getElementById('precio-tipopago');
-  const anteriores={precioBase:c.precioBase,ivu:c.ivu,precio:c.precio,tipoPago:c.tipoPago};
-  c.precioBase=base;c.ivu=applyTax;c.precio=total;
-  if(tp)c.tipoPago=tp.value;
+  // Cambio parcial: solo los campos del precio (no reescribe fotos/notas/QR del caso).
+  const fresco=await leerCasoFresco(c.id); if(fresco)Object.assign(c,fresco); // abonos reales del servidor
+  const cambios={precioBase:base,ivu:applyTax,precio:total};
+  if(tp)cambios.tipoPago=tp.value;
+  if(Array.isArray(c.abonos)&&c.abonos.length)cambios.pago=estadoPagoDe(total,abonadoDe(c)); // con abonos, el estado de pago sigue al nuevo precio
   try{
-    await dbPut('casos',c);
+    await guardarCambiosCaso(c,cambios,cc=>Object.assign(cc,cambios));
   }catch(e){
     console.error('Error guardando precio:',e);
-    Object.assign(c,anteriores);
     alert('⚠️ No se pudo guardar el precio.\n\n'+explicarErrorGuardado(e));
     return;
   }
@@ -3967,7 +4360,7 @@ async function savePhoto(){
       await escrituraTolerante(col('casos').doc(String(c.id)).update({ fotos: firebase.firestore.FieldValue.arrayUnion(comprimida) }));
     }
     catch(e){ alert('❌ No se pudo guardar la foto.\n\n'+explicarErrorGuardado(e)+'\n\n(también puede ser que la imagen sea muy grande — intenta con otra).'); c.fotos.pop(); return; }
-    if(c.trackingCode) await syncTrackingMirror(c);
+    await sincronizarCliente(c);
     closeCam();verDetalle(currentCamCasoId);
   } else {
     // Modo "nuevo caso": guardar en array temporal
@@ -3990,7 +4383,7 @@ async function addPhotoFromFile(event,casoId){
           c.fotos.push(comprimida);
           try{ await escrituraTolerante(col('casos').doc(String(c.id)).update({ fotos: firebase.firestore.FieldValue.arrayUnion(comprimida) })); }
           catch(err){ c.fotos.pop(); alert('❌ No se pudo guardar una de las fotos.\n\n'+explicarErrorGuardado(err)+'\n\n(también puede ser que la imagen sea muy grande).'); }
-          if(c.trackingCode) await syncTrackingMirror(c);
+          await sincronizarCliente(c);
           resolve();
         };
         reader.readAsDataURL(file);
@@ -3999,13 +4392,17 @@ async function addPhotoFromFile(event,casoId){
     verDetalle(casoId);
   } else {
     // Modo "nuevo caso": agregar a array temporal
+    let avisoLimite=false;
     for(const file of files){
+      if(ncFotos.length>=6){ avisoLimite=true; break; }
       await new Promise(resolve=>{
         const reader=new FileReader();
-        reader.onload=e=>{ncFotos.push(e.target.result);resolve()};
+        // Comprimir igual que la cámara: una foto original de teléfono pesa varios MB y Firestore solo admite 1 MB por caso
+        reader.onload=async e=>{ ncFotos.push(await comprimirImagen(e.target.result)); resolve(); };
         reader.readAsDataURL(file);
       });
     }
+    if(avisoLimite) alert('⚠️ Máximo 6 fotos por caso. Se agregaron las primeras.');
     renderNcPhotoGrid();
   }
   event.target.value='';
@@ -4028,7 +4425,7 @@ async function delFoto(casoId,idx){
   try{
     await escrituraTolerante(col('casos').doc(String(c.id)).update({ fotos: firebase.firestore.FieldValue.arrayRemove(foto) }));
     c.fotos.splice(idx,1);
-    if(c.trackingCode) await syncTrackingMirror(c);
+    await sincronizarCliente(c);
     verDetalle(casoId);
   }catch(e){
     console.error('Error eliminando foto:', e);
@@ -4060,10 +4457,8 @@ async function showReceipt(id){
   // y verifica explícitamente que el espejo público haya sincronizado (dbPut ya
   // lo intentó, pero falla en silencio para no bloquear el guardado del caso).
   let sincronizado = true;
-  if(!c.trackingCode){
-    c.trackingCode=genTrackingCode();
-    try{ await dbPut('casos',c); }catch(e){ console.error('No se pudo guardar trackingCode',e); }
-  }
+  try{ await asegurarTrackingCode(c); }
+  catch(e){ console.error('No se pudo guardar trackingCode',e); if(!c.trackingCode) c.trackingCode=genTrackingCode(); }
   sincronizado = await syncTrackingMirror(c);
   if(sincronizado==='pendiente') toastSync('🟠 Sin conexión: el QR del recibo funcionará en cuanto se sincronice.');
   const trackUrl=trackingURL(c.trackingCode);
@@ -4084,6 +4479,7 @@ async function showReceipt(id){
       <div class="r-row"><span>Fecha entrada:</span><span>${fmtD(c.fecha)}${c.horaIngreso?' '+escHtml(c.horaIngreso):''}</span></div>
       <hr class="r-sep">
       <div style="font-size:12px;margin-bottom:4px">Problema: ${escHtml(c.prob)}</div>
+      ${chkResumenTexto(c)?`<div style="font-size:11px;margin-bottom:4px"><strong>RECEPCIÓN:</strong> ${escHtml(chkResumenTexto(c))}</div>`:''}
       ${(c.piezas||[]).length?`<hr class="r-sep"><div style="font-size:11px;font-weight:700;margin-bottom:4px">PIEZAS/ACCESORIOS USADOS:</div>${c.piezas.map(p=>`<div class="r-row" style="font-size:11px"><span>${p.cantidad}x ${escHtml(p.nombre)}</span><span>$${(Number(p.precio)*Number(p.cantidad)).toFixed(2)}</span></div>`).join('')}`:''}
       ${(c.notas||[]).length?`<hr class="r-sep"><div style="font-size:11px;font-weight:700;margin-bottom:4px">NOTAS TÉCNICAS:</div>${c.notas.map(n=>`<div style="font-size:11px;margin:2px 0">· ${escHtml(fmtNotaTexto(n))}</div>`).join('')}`:''}
       <hr class="r-sep">
@@ -4092,8 +4488,9 @@ async function showReceipt(id){
       <hr class="r-sep">`:''}
       <div class="r-total"><span>TOTAL:</span><span>$${Number(c.precio).toFixed(2)}</span></div>
       <div class="r-row"><span>Estado pago:</span><span><strong>${c.pago.toUpperCase()}</strong></span></div>
+      ${(Array.isArray(c.abonos)&&c.abonos.length)||c.pago==='parcial'?`<div class="r-row"><span>Abonado:</span><span>$${abonadoDe(c).toFixed(2)}</span></div><div class="r-row"><span>Pendiente:</span><span><strong>$${pendienteDe(c).toFixed(2)}</strong></span></div>`:''}
       <div class="r-row"><span>Método:</span><span><strong>${metodo}</strong></span></div>
-      <div class="r-row"><span>Estado equipo:</span><span>${c.estado.toUpperCase()}</span></div>
+      <div class="r-row"><span>Estado equipo:</span><span>${escHtml(estadoTexto(c.estado).toUpperCase())}</span></div>
       <hr class="r-sep">
       <div style="text-align:center;margin-top:8px">
         <div id="receipt-qr" style="display:inline-block;padding:6px;background:#fff;border-radius:6px"></div>
@@ -4149,8 +4546,10 @@ function enviarReciboWA(){
   }
   msg+=`💰 *TOTAL: $${Number(c.precio).toFixed(2)}*\n`;
   msg+=`💳 *Estado pago:* ${c.pago.toUpperCase()}\n`;
+  if((Array.isArray(c.abonos)&&c.abonos.length)||c.pago==='parcial') msg+=`💵 *Abonado:* $${abonadoDe(c).toFixed(2)}  |  *Pendiente:* $${pendienteDe(c).toFixed(2)}\n`;
+  if(chkResumenTexto(c)) msg+=`📋 *Recepción:* ${chkResumenTexto(c)}\n`;
   if(c.tipoPago) msg+=`🏦 *Método:* ${metodo}\n`;
-  msg+=`⚙️ *Estado equipo:* ${c.estado.toUpperCase()}\n`;
+  msg+=`⚙️ *Estado equipo:* ${estadoTexto(c.estado).toUpperCase()}\n`;
   msg+=`${linea}\n`;
   if(c.trackingCode){
     msg+=`🔗 *Sigue tu reparación aquí:*\n${trackingURL(c.trackingCode)}\n`;
@@ -4213,9 +4612,7 @@ function histCliente(id){
 // ── REPORTE ────────────────────────────────────────────────────
 function renderReporte(){
   const total=casos.length;
-  const cobrado=casos.filter(c=>c.pago==='pagado').reduce((s,c)=>s+Number(c.precio||0),0);
-  const pendiente=casos.filter(c=>c.pago==='pendiente').reduce((s,c)=>s+Number(c.precio||0),0);
-  const parcial=casos.filter(c=>c.pago==='parcial').reduce((s,c)=>s+Number(c.precio||0),0);
+  const {cobrado,pendiente,parcial}=totalesPagoCasos(casos);
   // IVU collected only on pagado cases
   const ivuCobrado=casos.filter(c=>c.pago==='pagado'&&c.ivu).reduce((s,c)=>s+(Number(c.precio||0)-Number(c.precioBase||c.precio||0)),0);
   const ivuPendiente=casos.filter(c=>c.pago!=='pagado'&&c.ivu).reduce((s,c)=>s+(Number(c.precio||0)-Number(c.precioBase||c.precio||0)),0);
@@ -4226,12 +4623,17 @@ function renderReporte(){
   const ventasUnidades=ventas.reduce((s,v)=>s+v.items.reduce((s2,i)=>s2+Number(i.cantidad),0),0);
   // Payment method breakdown (pagado casos + todas las ventas, ya que las ventas se cobran al instante)
   const porMetodo={cash:0,ath:0,'ath-movil':0,otro:0};
-  casos.filter(c=>c.pago==='pagado').forEach(c=>{
-    const m=c.tipoPago||'';
-    if(m==='cash')porMetodo.cash+=Number(c.precio||0);
-    else if(m==='ath')porMetodo.ath+=Number(c.precio||0);
-    else if(m==='ath-movil')porMetodo['ath-movil']+=Number(c.precio||0);
-    else porMetodo.otro+=Number(c.precio||0);
+  // Con abonos: cada abono suma a SU método. Casos viejos "pagado" sin abonos: todo al método del caso.
+  casos.forEach(c=>{
+    if(Array.isArray(c.abonos)&&c.abonos.length){
+      c.abonos.forEach(a=>{const m=(a.metodo==='cash'||a.metodo==='ath'||a.metodo==='ath-movil')?a.metodo:'otro';porMetodo[m]+=Number(a.monto||0);});
+    }else if(c.pago==='pagado'){
+      const m=c.tipoPago||'';
+      if(m==='cash')porMetodo.cash+=Number(c.precio||0);
+      else if(m==='ath')porMetodo.ath+=Number(c.precio||0);
+      else if(m==='ath-movil')porMetodo['ath-movil']+=Number(c.precio||0);
+      else porMetodo.otro+=Number(c.precio||0);
+    }
   });
   ventas.forEach(v=>{
     if(v.pagos&&v.pagos.length){
@@ -4250,7 +4652,7 @@ function renderReporte(){
     else porMetodo.otro+=Number(v.total||0);
   });
   const ingresosTotales=cobrado+pendiente+parcial+ventasTotal;
-  const porEst={'recibido':0,'en proceso':0,'espera pieza':0,'espera desbloqueo':0,'listo':0,'entregado':0};
+  const porEst={'recibido':0,'diagnostico':0,'en proceso':0,'espera pieza':0,'espera desbloqueo':0,'listo':0,'entregado':0};
   casos.forEach(c=>porEst[c.estado]=(porEst[c.estado]||0)+1);
   // Items personalizados vendidos (no pertenecen al inventario, id:null)
   const itemsPersonalizados=[];
@@ -4285,7 +4687,7 @@ function renderReporte(){
     <div class="pcard"><div class="phead">💰 Finanzas</div><div style="padding:14px">
       <div class="det-row"><span class="det-l">Cobrado</span><span class="det-v" style="color:#27500A">$${(cobrado+ventasTotal).toFixed(2)}</span></div>
       <div class="det-row"><span class="det-l">Pendiente (reparaciones)</span><span class="det-v" style="color:#791F1F">$${pendiente.toFixed(2)}</span></div>
-      <div class="det-row"><span class="det-l">Parcial (reparaciones)</span><span class="det-v" style="color:#633806">$${parcial.toFixed(2)}</span></div>
+      <div class="det-row"><span class="det-l">Saldo de pagos parciales</span><span class="det-v" style="color:#633806">$${parcial.toFixed(2)}</span></div>
       <div class="det-row" style="font-weight:600;border-top:1px solid rgba(0,0,0,.1);margin-top:4px;padding-top:10px"><span class="det-l">Total facturado</span><span class="det-v">$${(cobrado+pendiente+parcial+ventasTotal).toFixed(2)}</span></div>
     </div></div>
     <div class="pcard"><div class="phead">🛍️ Ventas (Punto de venta)</div><div style="padding:14px">
@@ -4386,7 +4788,7 @@ function renderGraficasReporte({mesesLabels,repPorMes,ventaPorMes,porMetodo,porE
     const estLabels=Object.keys(porEst);
     chartsReporte.estados=new Chart(ctxEstados,{
       type:'bar',
-      data:{labels:estLabels,datasets:[{label:'Casos',data:estLabels.map(k=>porEst[k]),backgroundColor:'#FF6A1A'}]},
+      data:{labels:estLabels.map(estadoTexto),datasets:[{label:'Casos',data:estLabels.map(k=>porEst[k]),backgroundColor:'#FF6A1A'}]},
       options:{responsive:true,indexAxis:'y',plugins:{legend:{display:false}}}
     });
   }
@@ -4396,9 +4798,7 @@ function renderGraficasReporte({mesesLabels,repPorMes,ventaPorMes,porMetodo,porE
 // Recalcula los mismos totales que se ven en pantalla, para que el
 // archivo exportado siempre coincida con el reporte visible.
 function calcularDatosReporte(){
-  const cobrado=casos.filter(c=>c.pago==='pagado').reduce((s,c)=>s+Number(c.precio||0),0);
-  const pendiente=casos.filter(c=>c.pago==='pendiente').reduce((s,c)=>s+Number(c.precio||0),0);
-  const parcial=casos.filter(c=>c.pago==='parcial').reduce((s,c)=>s+Number(c.precio||0),0);
+  const {cobrado,pendiente,parcial}=totalesPagoCasos(casos);
   const ivuCobrado=casos.filter(c=>c.pago==='pagado'&&c.ivu).reduce((s,c)=>s+(Number(c.precio||0)-Number(c.precioBase||c.precio||0)),0);
   const totalIvu=casos.filter(c=>c.ivu).reduce((s,c)=>s+(Number(c.precio||0)-Number(c.precioBase||c.precio||0)),0);
   const ventasTotal=ventas.reduce((s,v)=>s+Number(v.total||0),0);
@@ -4426,7 +4826,7 @@ function exportarReporteExcel(){
     ['FINANZAS','Monto'],
     ['Cobrado (reparaciones + ventas)', d.cobrado+d.ventasTotal],
     ['Pendiente (reparaciones)', d.pendiente],
-    ['Parcial (reparaciones)', d.parcial],
+    ['Saldo de pagos parciales (reparaciones)', d.parcial],
     ['Total facturado', d.ingresosTotales],
     [],
     ['VENTAS (Punto de venta)','Monto'],
@@ -4452,7 +4852,7 @@ function exportarReporteExcel(){
   const casosRows=casos.slice().sort((a,b)=>b.fecha.localeCompare(a.fecha)).map((c,i)=>{
     const base=c.precioBase!=null?Number(c.precioBase):Number(c.precio);
     const ivu=c.ivu?+(Number(c.precio)-base).toFixed(2):0;
-    return [i+1,c.modelo,c.tipo,cn(c.cid),c.prob,c.fecha,c.estado,c.pago,c.tipoPago?fmtMetodo(c.tipoPago):'—',ivu,Number(c.precio)];
+    return [i+1,c.modelo,c.tipo,cn(c.cid),c.prob,c.fecha,estadoTexto(c.estado),c.pago,c.tipoPago?fmtMetodo(c.tipoPago):'—',ivu,Number(c.precio)];
   });
   const wsCasos=XLSX.utils.aoa_to_sheet([casosHead,...casosRows]);
   wsCasos['!cols']=[{wch:4},{wch:18},{wch:10},{wch:18},{wch:30},{wch:12},{wch:14},{wch:10},{wch:12},{wch:8},{wch:10}];
@@ -4502,7 +4902,7 @@ function exportarReportePDF(){
     body:[
       ['Cobrado (reparaciones + ventas)', '$'+(d.cobrado+d.ventasTotal).toFixed(2)],
       ['Pendiente (reparaciones)', '$'+d.pendiente.toFixed(2)],
-      ['Parcial (reparaciones)', '$'+d.parcial.toFixed(2)],
+      ['Saldo de pagos parciales (reparaciones)', '$'+d.parcial.toFixed(2)],
       ['Total facturado', '$'+d.ingresosTotales.toFixed(2)],
       ['Total IVU recaudado', '$'+(d.totalIvu+d.ventasIvu).toFixed(2)],
     ]
@@ -4516,7 +4916,7 @@ function exportarReportePDF(){
       startY:y, margin:{left:40,right:40}, theme:'grid', styles:{fontSize:8},
       head:[['Equipo','Cliente','Fecha','Estado','Pago','Total']],
       body:casos.slice().sort((a,b)=>b.fecha.localeCompare(a.fecha)).map(c=>[
-        c.modelo, cn(c.cid), fmtD(c.fecha), c.estado, c.pago, '$'+Number(c.precio).toFixed(2)
+        c.modelo, cn(c.cid), fmtD(c.fecha), estadoTexto(c.estado), c.pago, '$'+Number(c.precio).toFixed(2)
       ])
     });
     y=doc.lastAutoTable.finalY+24;
@@ -4746,9 +5146,7 @@ function exportPDF(){
       return;
     }
 
-    const cobrado=filtrados.filter(c=>c.pago==='pagado').reduce((s,c)=>s+Number(c.precio||0),0);
-    const pendiente=filtrados.filter(c=>c.pago==='pendiente').reduce((s,c)=>s+Number(c.precio||0),0);
-    const parcial=filtrados.filter(c=>c.pago==='parcial').reduce((s,c)=>s+Number(c.precio||0),0);
+    const {cobrado,pendiente,parcial}=totalesPagoCasos(filtrados);
     const totalIvu=filtrados.filter(c=>c.ivu).reduce((s,c)=>s+(Number(c.precio||0)-Number(c.precioBase||c.precio||0)),0);
     const totalFacturado=cobrado+pendiente+parcial;
 
@@ -4758,7 +5156,7 @@ function exportPDF(){
       return `<span style="display:inline-block;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;background:${bg};color:${fg};white-space:nowrap">${label}</span>`;
     };
     const estadoPill=e=>{
-      const map={recibido:['#EAF0F8','#3B5F82'],'en proceso':['#E7F0FC','#1E5FA8'],'espera pieza':['#FDF3E3','#8A5A0A'],'espera desbloqueo':['#F3E9FB','#6B3FA0'],listo:['#E4F5EE','#0F7A5C'],entregado:['#E8F5E1','#2C6E1A']};
+      const map={recibido:['#EAF0F8','#3B5F82'],diagnostico:['#E3F1FA','#0B5A86'],'en proceso':['#E7F0FC','#1E5FA8'],'espera pieza':['#FDF3E3','#8A5A0A'],'espera desbloqueo':['#F3E9FB','#6B3FA0'],listo:['#E4F5EE','#0F7A5C'],entregado:['#E8F5E1','#2C6E1A']};
       const [bg,fg]=map[e]||['#EEE','#666'];
       return `<span style="display:inline-block;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;background:${bg};color:${fg};white-space:nowrap;text-transform:capitalize">${e||'—'}</span>`;
     };
@@ -4959,11 +5357,8 @@ function trackingURL(code){
 async function abrirQR(casoId){
   currentQRCasoId=casoId;
   const c=casos.find(x=>x.id===casoId);if(!c)return;
-  if(!c.trackingCode){
-    c.trackingCode=genTrackingCode();
-    try{ await dbPut('casos',c); }
-    catch(e){ alert('⚠️ No se pudo guardar el código de seguimiento: '+e.message); return; }
-  }
+  try{ await asegurarTrackingCode(c); }
+  catch(e){ alert('⚠️ No se pudo guardar el código de seguimiento.\n\n'+explicarErrorGuardado(e)); return; }
   // Verifica explícitamente que el espejo público (lo que lee track.html)
   // haya quedado sincronizado. dbPut ya lo intentó, pero falla en silencio
   // para no bloquear el guardado del caso — aquí sí queremos saberlo,

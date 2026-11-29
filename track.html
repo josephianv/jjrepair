@@ -194,13 +194,13 @@ const FIREBASE_CONFIG = {
   appId: "1:526064283246:web:668c11500cb84919d3407f"
 };
 
-const ESTADOS = ['recibido','en proceso','espera pieza','espera desbloqueo','listo','entregado'];
+const ESTADOS = ['recibido','diagnostico','en proceso','espera pieza','espera desbloqueo','listo','entregado'];
 const ESTADO_LABEL = {
-  'recibido':'Recibido','en proceso':'En proceso','espera pieza':'Esperando pieza',
+  'recibido':'Recibido','diagnostico':'En diagnóstico','en proceso':'En proceso','espera pieza':'Esperando pieza',
   'espera desbloqueo':'Esperando desbloqueo','listo':'Listo para recoger','entregado':'Entregado'
 };
 const ESTADO_ICON = {
-  'recibido':'📥','en proceso':'🔧','espera pieza':'📦','espera desbloqueo':'🔓','listo':'✅','entregado':'🎉'
+  'recibido':'📥','diagnostico':'🔍','en proceso':'🔧','espera pieza':'📦','espera desbloqueo':'🔓','listo':'✅','entregado':'🎉'
 };
 const PAGO_LABEL = {'pendiente':'Pendiente','parcial':'Pago parcial','pagado':'Pagado ✓'};
 const TIPO_ICON = {celular:'📱',laptop:'💻',tablet:'📱',computadora:'🖥️',consola:'🎮'};
@@ -262,11 +262,14 @@ function render(c){
   badge.textContent = `${ESTADO_ICON[c.estado]||'•'} ${ESTADO_LABEL[c.estado]||c.estado||'—'}`;
 
   const stepsEl=document.getElementById('c-steps');
-  const visibleSteps=['recibido','en proceso','listo','entregado'];
-  const curPos = c.estado==='espera pieza'||c.estado==='espera desbloqueo' ? 1 : visibleSteps.indexOf(c.estado);
+  const visibleSteps=['recibido','diagnostico','en proceso','listo','entregado'];
+  const STEP_LABEL={'recibido':'Recibido','diagnostico':'Diagnóstico','en proceso':'Reparación','listo':'Listo','entregado':'Entregado'};
+  // "Esperando pieza/desbloqueo" son parte de la reparación
+  const curPos = (c.estado==='espera pieza'||c.estado==='espera desbloqueo') ? 2 : visibleSteps.indexOf(c.estado);
+  const entregado = c.estado==='entregado';
   stepsEl.innerHTML = visibleSteps.map((s,i)=>{
-    const cls = i<curPos ? 'done' : (i===curPos ? 'now' : '');
-    return `<div class="step ${cls}"><div class="dot">${i<curPos?'✓':(i+1)}</div><div class="lbl">${ESTADO_LABEL[s].split(' ')[0]}</div></div>`;
+    const cls = (i<curPos || (entregado && i===curPos)) ? 'done' : (i===curPos ? 'now' : '');
+    return `<div class="step ${cls}"><div class="dot">${cls==='done'?'✓':(i+1)}</div><div class="lbl">${STEP_LABEL[s]}</div></div>`;
   }).join('');
 
   document.getElementById('c-cliente').textContent = c.clienteNombre || 'Cliente';
@@ -300,6 +303,7 @@ function render(c){
 
   if(c.fotos && c.fotos.length){
     document.getElementById('card-fotos').style.display='block';
+    document.querySelector('#card-fotos .l').textContent='📸 Fotos del equipo ('+c.fotos.length+(c.fotosOmitidas?' de '+c.fotosTotal:'')+')';
     document.getElementById('c-fotos').innerHTML = c.fotos.map(f=>
       `<img src="${escHtml(f)}" onclick="verFoto('${f.replace(/'/g,"\\'").replace(/"/g,'&quot;')}')" loading="lazy">`
     ).join('');
